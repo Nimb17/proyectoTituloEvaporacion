@@ -3,9 +3,9 @@ import { getDailySeries } from "@/lib/data/evaporation";
 import { addDays, isIsoDate } from "@/lib/format";
 
 // RF-12: CSV of the consulted range with dates, units, quality and model version.
-// GET /api/exportar?desde=YYYY-MM-DD&hasta=YYYY-MM-DD (max 400 days)
+// GET /api/exportar?desde=YYYY-MM-DD&hasta=YYYY-MM-DD (max 1100 days)
 
-const MAX_DAYS = 400;
+const MAX_DAYS = 1100;
 
 const COLUMNS: [string, (d: Awaited<ReturnType<typeof getDailySeries>>[number]) => unknown][] = [
   ["fecha", (d) => d.date],

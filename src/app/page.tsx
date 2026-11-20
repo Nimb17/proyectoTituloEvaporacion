@@ -4,7 +4,7 @@ import { EmptyCard } from "@/components/empty-card";
 import { MetricTile } from "@/components/metric-tile";
 import { PageHeader } from "@/components/page-header";
 import { CoverageStrip } from "@/components/panel/coverage-strip";
-import { DailyChart } from "@/components/panel/daily-chart";
+import { BarChart } from "@/components/charts/bar-chart";
 import { DatePicker } from "@/components/panel/date-picker";
 import { RunsList } from "@/components/panel/runs-list";
 import { SentinelCard } from "@/components/panel/sentinel-card";
@@ -172,12 +172,15 @@ async function PanelContent({ searchParams }: Pick<PageProps<"/">, "searchParams
             <span className="font-mono text-mono-table text-ink-secondary">mm/día · achurado = sin datos</span>
           </div>
           <div className="mt-4 flex-1">
-            <DailyChart
-              days={chartDays.map((d) => ({
-                date: d.date,
+            <BarChart
+              ariaLabel="Evaporación diaria en mm por día"
+              unit="mm"
+              data={chartDays.map((d) => ({
+                key: d.date,
                 label: formatDateShort(d.date),
                 axisLabel: formatDayMonth(d.date),
                 value: d.evaporationMm,
+                state: d.status === "evaluated" ? "ok" : "missing",
                 detail: dayDetail(d),
               }))}
             />

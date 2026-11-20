@@ -12,7 +12,9 @@ export function CoverageStrip({ days }: { days: StripDay[] }) {
   return (
     <div className="relative">
       <div
-        className="flex h-12 items-end gap-[2px] rounded border border-hairline bg-mist p-1"
+        className={`flex h-12 items-end rounded border border-hairline bg-mist p-1 ${
+          days.length > 120 ? "gap-0" : "gap-[2px]"
+        }`}
         onMouseLeave={() => setHover(null)}
         role="img"
         aria-label={`${days.filter((d) => d.evaluated).length} de ${days.length} días evaluados`}
@@ -24,9 +26,9 @@ export function CoverageStrip({ days }: { days: StripDay[] }) {
             onMouseEnter={() => setHover(index)}
           >
             <div
-              className={`h-full w-full rounded-[2px] ${
-                day.evaluated ? "bg-huasco" : "border border-ink-hatch bg-hatch"
-              } ${hover === index ? "opacity-70" : ""}`}
+              className={`h-full w-full ${days.length > 120 ? "" : "rounded-[2px]"} ${
+                day.evaluated ? "bg-huasco" : days.length > 120 ? "bg-ink-hatch" : "border border-ink-hatch bg-hatch"
+              } ${hover === index ? "opacity-60" : ""}`}
             />
           </div>
         ))}
