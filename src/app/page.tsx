@@ -18,6 +18,7 @@ import {
   getRecentRuns,
   getSeriesBounds,
 } from "@/lib/data/evaporation";
+import { getScenes } from "@/lib/data/satellite";
 import {
   addDays,
   formatDateLong,
@@ -60,12 +61,14 @@ async function PanelContent({ searchParams }: Pick<PageProps<"/">, "searchParams
   const selected =
     isIsoDate(fecha) && fecha >= bounds.first && fecha <= bounds.last ? fecha : bounds.last;
   const stripFrom = [addDays(selected, -(STRIP_DAYS - 1)), bounds.first].sort().at(-1)!;
-  const [series, model, runs, month] = await Promise.all([
+  const [series, model, runs, month, scenes] = await Promise.all([
     getDailySeries(stripFrom, selected),
     getCurrentModel(),
     getRecentRuns(4),
     getMonthCoverage(`${selected.slice(0, 8)}01`),
+    getScenes(),
   ]);
+  const latestScene = scenes.filter((s) => s.usable && s.acquiredOn <= selected).at(-1) ?? null;
 
   const day = series.at(-1)!;
   const evaluated = day.status === "evaluated";
@@ -199,7 +202,7 @@ async function PanelContent({ searchParams }: Pick<PageProps<"/">, "searchParams
             </span>
           </div>
         </section>
-        <SentinelCard />
+        <SentinelCard scene={latestScene} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

@@ -439,3 +439,9 @@ entrypoint = "./functions/ingest-dga/index.ts"
 enabled = true
 verify_jwt = false
 entrypoint = "./functions/compute-daily/index.ts"
+
+# Called by pg_cron with the x-ingest-secret header, not with a user JWT.
+[functions.sentinel-sync]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/sentinel-sync/index.ts"
