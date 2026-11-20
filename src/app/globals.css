@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens taken from design/*.html (Santa Juana · Evaporación).
+ * Light-only instrument look: mist background, white cards, hairline borders,
+ * Huasco teal for evaluated data, copper for partial data, hatch for gaps.
+ */
+@theme {
+  --color-mist: #f2f5f4;
+  --color-surface: #ffffff;
+  --color-surface-high: #d9ebf6;
+  --color-ink: #13232b;
+  --color-ink-secondary: rgb(19 35 43 / 0.65);
+  --color-ink-hatch: rgb(19 35 43 / 0.25);
+  --color-hairline: rgb(19 35 43 / 0.12);
+
+  --color-huasco: #0b6e79;
+  --color-huasco-deep: #00545d;
+  --color-huasco-soft: #84d3df;
+  --color-huasco-tint: rgb(11 110 121 / 0.08);
+
+  --color-copper: #924c00;
+  --color-copper-soft: #ffdcc4;
+  --color-copper-tint: rgb(146 76 0 / 0.08);
+
+  --color-danger: #ba1a1a;
+  --color-danger-tint: #ffdad6;
+
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-card: 6px;
+
+  --text-headline-xl: 40px;
+  --text-headline-xl--line-height: 48px;
+  --text-headline-xl--letter-spacing: -0.02em;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-sm: 16px;
+  --text-headline-sm--line-height: 24px;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 22.5px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-label-caps: 12px;
+  --text-label-caps--line-height: 16px;
+  --text-label-caps--letter-spacing: 0.06em;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-mono-table: 12px;
+  --text-mono-table--line-height: 16px;
+}
+
+@layer base {
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+/* Diagonal hatch used for "Sin datos suficientes" bars, cells and badges. */
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-ink-hatch) 0 1px,
+    transparent 1px 5px
+  );
+}
+
+/* Uppercase section label: "EVAPORACIÓN", "ÚLTIMOS 90 DÍAS", ... */
+@utility label-caps {
+  font-size: var(--text-label-caps);
+  line-height: var(--text-label-caps--line-height);
+  letter-spacing: var(--text-label-caps--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+}

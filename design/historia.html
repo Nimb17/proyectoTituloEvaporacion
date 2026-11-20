@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-fixed-variant": "#6f3800", "tertiary-container": "#8d5724", "inverse-surface": "#23323b", "outline": "#6f797b", "on-background": "#0d1d25", "error": "#ba1a1a", "on-primary-container": "#9fedfa", "on-tertiary-container": "#ffdabe", "surface-container-low": "#e8f6ff", "mist-bg": "#F2F5F4", "on-primary": "#ffffff", "inverse-primary": "#84d3df", "tertiary-fixed": "#ffdcc2", "on-tertiary-fixed-variant": "#6b3b08", "on-tertiary": "#ffffff", "on-secondary-container": "#6f3900", "surface": "#FFFFFF", "primary": "#00545d", "error-container": "#ffdad6", "surface-variant": "#d4e5f0", "huasco-tint": "rgba(11, 110, 121, 0.08)", "surface-bright": "#f4faff", "surface-dim": "#cbdde7", "ink-hatch": "rgba(19, 35, 43, 0.25)", "surface-container-highest": "#d4e5f0", "tertiary-fixed-dim": "#feb87c", "outline-variant": "#bec8ca", "background": "#f4faff", "on-secondary": "#ffffff", "tertiary": "#71400d", "inverse-on-surface": "#e2f3fe", "on-surface": "#0d1d25", "secondary": "#924c00", "secondary-fixed-dim": "#ffb77f", "on-surface-variant": "#3f484a", "on-tertiary-fixed": "#2e1500", "secondary-container": "#fda052", "on-error": "#ffffff", "surface-tint": "#006973", "primary-fixed": "#a0effc", "primary-container": "#0b6e79", "on-primary-fixed-variant": "#004f57", "surface-container": "#dff0fc", "on-secondary-fixed": "#2f1500", "secondary-fixed": "#ffdcc4", "primary-fixed-dim": "#84d3df", "surface-container-high": "#d9ebf6", "ink-secondary": "rgba(19, 35, 43, 0.65)", "on-primary-fixed": "#001f24", "border-hairline": "rgba(19, 35, 43, 0.12)", "on-error-container": "#93000a", "surface-container-lowest": "#ffffff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xxs": "0.25rem", "space-xl": "2rem", "space-md": "1rem", "margin": "1rem", "gutter": "1rem", "space-sm": "0.75rem", "space-xxl": "2.5rem", "space-lg": "1.5rem", "gutter-desktop": "1.5rem", "space-xs": "0.5rem", "margin-desktop": "2.5rem" }, "fontFamily": { "headline-lg": ["Public Sans"], "headline-xl": ["IBM Plex Mono"], "mono-table": ["IBM Plex Mono"], "body-md": ["Public Sans"], "headline-sm": ["Public Sans"], "label-caps": ["Public Sans"], "body-lg": ["Public Sans"], "headline-lg-mobile": ["Public Sans"], "headline-md": ["Public Sans"], "body-sm": ["Public Sans"], "mono-body": ["IBM Plex Mono"], "mono-metric": ["IBM Plex Mono"], "label-sm": ["Public Sans"] }, "fontSize": { "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500" }], "mono-table": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "22.5px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "mono-body": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "mono-metric": ["24px", { "lineHeight": "32px", "fontWeight": "500" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }] } } } };</script></head><body class="bg-mist-bg font-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary"><header class="bg-surface border-b border-ink/10 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+    <!-- Brand -->
+    <div class="flex flex-col justify-center shrink-0">
+      <span class="font-semibold text-base text-ink tracking-tight leading-tight">Santa Juana · Evaporación</span>
+      <span class="font-body-sm text-xs text-ink/65 leading-tight">Embalse R3-07 · Cuenca del río Huasco</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center space-x-1 h-full">
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Panel</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-huasco text-huasco font-medium text-sm transition-colors">Histórico</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Calidad de datos</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Satélite</a>
+    </nav>
+
+    <!-- Meta / User -->
+    <div class="flex items-center space-x-4 shrink-0">
+      <div class="flex items-center space-x-2 text-xs font-mono text-ink/65">
+        <span class="inline-block w-2 h-2 rounded-full bg-huasco"></span>
+        <span>Actualizado 14 nov 2026 · 06:12</span>
+      </div>
+      <div class="flex items-center space-x-2 border-l border-ink/10 pl-4">
+        <div class="w-8 h-8 rounded-full bg-surface-container-high border border-ink/10 flex items-center justify-center text-xs font-body-sm text-ink font-semibold">HM</div>
+      </div>
+    </div>
+  </div>
+</header><main class="w-full pb-8 flex-1 bg-mist-bg"><div class="flex flex-col w-full">
+<!-- SCRIPT LOCAL: Interacción de Trazabilidad, Filtros y Tooltip de Cobertura -->
+<script>
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('traceability-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (open) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function selectCoverageDay(el, date, mm, vol, status) {
+      const infoBox = document.getElementById('coverage-hover-card');
+      const dateEl = document.getElementById('hover-date');
+      const valEl = document.getElementById('hover-val');
+      const statusEl = document.getElementById('hover-status');
+      
+      dateEl.textContent = date;
+      valEl.textContent = mm ? mm + ' mm · ' + vol + ' m³' : 'Sin telemetría suficiente';
+      statusEl.textContent = status;
+      infoBox.classList.remove('opacity-0');
+      infoBox.classList.add('opacity-100');
+    }
+  </script>
+<!-- SVG Patterns Definitions (Achurado Diagonal para Voids / Sin Datos) -->
+<svg aria-hidden="true" class="w-0 h-0 absolute pointer-events-none">
+<defs>
+<pattern height="6" id="inkHatchPattern" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="6">
+<line stroke="#13232B" stroke-opacity="0.28" stroke-width="1.2" x1="0" x2="0" y1="0" y2="6"></line>
+</pattern>
+<pattern height="4" id="inkHatchDense" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4">
+<line stroke="#13232B" stroke-opacity="0.22" stroke-width="1" x1="0" x2="0" y1="0" y2="4"></line>
+</pattern>
+</defs>
+</svg>
+<div class="max-w-[1440px] w-full mx-auto px-margin-desktop py-space-lg flex flex-col space-y-space-xl">
+<!-- 1. ENCABEZADO Y FILTROS TÉCNICOS -->
+<section class="flex flex-col space-y-space-md">
+<!-- Breadcrumb y Metadata de la serie -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-xs border-b border-border-hairline pb-space-xs">
+<div>
+<span class="font-label-caps text-label-sm uppercase tracking-wider text-ink-secondary">Embalse Santa Juana · Serie Histórica Reconstruida</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-0.5">Histórico de evaporación y balance hídrico</h1>
+<p class="font-body-sm text-body-sm text-ink-secondary">Comparación de temporadas y serie multianual integrada (2024 – 2026) · Cuenca del Río Huasco</p>
+</div>
+<div class="flex items-center space-x-space-md font-mono-table text-mono-table text-ink-secondary">
+<span class="inline-flex items-center space-x-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+<span>Estación DGA 03803001</span>
+</span>
+<span class="text-border-hairline">|</span>
+<span>Modelo Priestley-Taylor v1.2</span>
+</div>
+</div>
+<!-- Barra de Filtros Operativa -->
+<div class="bg-surface p-space-sm rounded-DEFAULT border border-border-hairline flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Selector de rango -->
+<div class="flex items-center bg-mist-bg border border-border-hairline px-space-sm h-9 rounded-DEFAULT space-x-space-xs text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-ink-secondary">calendar_today</span>
+<span class="font-mono-table text-body-sm font-medium">01 ene 2026 – 13 nov 2026</span>
+<span class="font-mono-table text-label-sm text-ink-secondary">(291 d)</span>
+</div>
+<!-- Selector de Resolución Temporal -->
+<div class="inline-flex h-9 bg-mist-bg p-0.5 rounded-DEFAULT border border-border-hairline">
+<button class="px-space-sm font-body-sm text-body-sm text-ink-secondary hover:text-on-surface transition-colors" type="button">Diario</button>
+<button class="px-space-sm font-body-sm text-body-sm text-ink-secondary hover:text-on-surface transition-colors" type="button">Semanal</button>
+<button class="px-space-sm font-body-sm text-body-sm bg-primary text-on-primary font-medium rounded-DEFAULT shadow-sm" type="button">Mensual</button>
+</div>
+<!-- Toggle Mostrar Días sin Datos -->
+<label class="flex items-center space-x-space-xs cursor-pointer select-none pl-space-xs">
+<input checked="" class="w-4 h-4 rounded-DEFAULT border-border-hairline text-primary focus:ring-0 accent-primary" type="checkbox">
+<span class="font-body-sm text-body-sm text-on-surface">Mostrar días sin datos (achurado)</span>
+</label>
+</div>
+<!-- Acciones Secundarias -->
+<div class="flex items-center space-x-space-sm">
+<div class="hidden lg:flex flex-col text-right font-mono-table text-label-sm text-ink-secondary leading-tight">
+<span>291 días en memoria</span>
+<span class="text-primary font-medium">Calibración Huasco α = 1,26</span>
+</div>
+<button class="inline-flex items-center space-x-space-xs h-9 px-space-md bg-surface hover:bg-mist-bg border border-border-hairline rounded-DEFAULT font-body-sm text-body-sm text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-ink-secondary">download</span>
+<span class="font-medium">Exportar CSV</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 2. FIRMA DEL PRODUCTO — FRANJA DE COBERTURA (291 DÍAS) -->
+<section class="bg-surface p-space-md rounded-DEFAULT border border-border-hairline flex flex-col space-y-space-sm">
+<!-- Cabecera de la franja -->
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-xxs">
+<div class="flex items-baseline space-x-space-xs">
+<span class="font-label-caps text-label-sm uppercase tracking-wider text-ink-secondary">COBERTURA DE LA SERIE</span>
+<span class="text-border-hairline font-mono-table text-label-sm">·</span>
+<span class="font-mono-table text-label-sm text-on-surface font-medium">01 ENE 2026 – 13 NOV 2026</span>
+</div>
+<div class="font-mono-table text-mono-table text-on-surface">
+<span class="font-medium text-primary">249</span> de 291 días evaluados · 
+          <span class="text-tertiary">42 sin datos suficientes</span>
+<span class="text-ink-secondary font-mono-table ml-1">(85,6 % completitud)</span>
+</div>
+</div>
+<!-- Tira horizontal continua con 291 barras adyacentes -->
+<div class="relative w-full bg-mist-bg border border-border-hairline p-1 rounded-DEFAULT overflow-hidden">
+<div aria-label="Visualización gráfica de cobertura temporal de 291 días" class="w-full h-12 flex items-end gap-[1.5px]" role="img">
+<!-- Bloque Ene-Feb: Mayoritariamente Evaluado -->
+<div class="flex-1 h-[78%] bg-primary hover:opacity-80 transition-opacity cursor-crosshair" onmouseenter="selectCoverageDay(this, '01 Ene 2026', '8,4', '26.880', 'Evaluado')" title="01 Ene 2026 · 8,4 mm"></div>
+<div class="flex-1 h-[82%] bg-primary hover:opacity-80 transition-opacity cursor-crosshair" onmouseenter="selectCoverageDay(this, '02 Ene 2026', '8,7', '27.840', 'Evaluado')"></div>
+<div class="flex-1 h-[75%] bg-primary hover:opacity-80 transition-opacity cursor-crosshair" onmouseenter="selectCoverageDay(this, '03 Ene 2026', '8,1', '25.920', 'Evaluado')"></div>
+<div class="flex-1 h-[88%] bg-primary hover:opacity-80 transition-opacity cursor-crosshair" onmouseenter="selectCoverageDay(this, '04 Ene 2026', '9,1', '29.120', 'Evaluado')"></div>
+<div class="flex-1 h-[84%] bg-primary hover:opacity-80 transition-opacity cursor-crosshair"></div>
+<div class="flex-1 h-[80%] bg-primary hover:opacity-80 transition-opacity cursor-crosshair"></div>
+<div class="flex-1 h-[76%] bg-primary hover:opacity-80 transition-opacity cursor-crosshair"></div>
+<div class="flex-1 h-[70%] bg-primary hover:opacity-80 transition-opacity cursor-crosshair"></div>
+<!-- Bloque con Vacío (Missing Telemetry) Ene: Achurado -->
+<div class="flex-1 h-full border border-border-hairline cursor-crosshair" onmouseenter="selectCoverageDay(this, '09 Ene 2026', null, null, 'Sin datos suficientes (Falla sensor)')" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<div class="flex-1 h-full border border-border-hairline cursor-crosshair" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<div class="flex-1 h-full border border-border-hairline cursor-crosshair" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<!-- Parcial (Cobre) -->
+<div class="flex-1 h-[65%] border border-[#C8752A] bg-transparent hover:bg-tertiary-fixed cursor-crosshair" onmouseenter="selectCoverageDay(this, '12 Ene 2026', '6,8', '21.760', 'Parcial (Falta radiación continua)')"></div>
+<div class="flex-1 h-[60%] border border-[#C8752A] bg-transparent hover:bg-tertiary-fixed cursor-crosshair"></div>
+<!-- Relleno continuo representativo del gradiente anual (Feb - Mar - Abr) -->
+<div class="flex-1 h-[79%] bg-primary"></div>
+<div class="flex-1 h-[76%] bg-primary"></div>
+<div class="flex-1 h-[81%] bg-primary"></div>
+<div class="flex-1 h-[75%] bg-primary"></div>
+<div class="flex-1 h-[72%] bg-primary"></div>
+<div class="flex-1 h-[69%] bg-primary"></div>
+<div class="flex-1 h-[68%] bg-primary"></div>
+<div class="flex-1 h-[65%] bg-primary"></div>
+<div class="flex-1 h-[64%] bg-primary"></div>
+<div class="flex-1 h-[62%] bg-primary"></div>
+<div class="flex-1 h-[60%] bg-primary"></div>
+<div class="flex-1 h-[58%] bg-primary"></div>
+<div class="flex-1 h-[55%] bg-primary"></div>
+<div class="flex-1 h-[52%] bg-primary"></div>
+<div class="flex-1 h-[50%] bg-primary"></div>
+<div class="flex-1 h-[49%] bg-primary"></div>
+<!-- Varios días sin datos en otoño (Mayo) -->
+<div class="flex-1 h-full border border-border-hairline" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<div class="flex-1 h-full border border-border-hairline" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<div class="flex-1 h-full border border-border-hairline" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<div class="flex-1 h-full border border-border-hairline" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<div class="flex-1 h-full border border-border-hairline" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<!-- Mínimos de Invierno (Junio / Julio / Agosto) -->
+<div class="flex-1 h-[42%] bg-primary"></div>
+<div class="flex-1 h-[40%] bg-primary"></div>
+<div class="flex-1 h-[38%] bg-primary"></div>
+<div class="flex-1 h-[35%] bg-primary"></div>
+<div class="flex-1 h-[32%] bg-primary"></div>
+<div class="flex-1 h-[30%] bg-primary"></div>
+<div class="flex-1 h-[28%] bg-primary"></div>
+<div class="flex-1 h-[26%] bg-primary"></div>
+<div class="flex-1 h-[25%] bg-primary"></div>
+<div class="flex-1 h-[27%] bg-primary"></div>
+<div class="flex-1 h-[30%] bg-primary"></div>
+<div class="flex-1 h-[32%] bg-primary"></div>
+<div class="flex-1 h-[34%] bg-primary"></div>
+<!-- Parcial en Septiembre -->
+<div class="flex-1 h-[48%] border border-[#C8752A] bg-transparent"></div>
+<div class="flex-1 h-[52%] border border-[#C8752A] bg-transparent"></div>
+<!-- Ascenso de Primavera (Sept - Oct - Nov) -->
+<div class="flex-1 h-[55%] bg-primary"></div>
+<div class="flex-1 h-[59%] bg-primary"></div>
+<div class="flex-1 h-[62%] bg-primary"></div>
+<div class="flex-1 h-[65%] bg-primary"></div>
+<div class="flex-1 h-[68%] bg-primary"></div>
+<div class="flex-1 h-[70%] bg-primary"></div>
+<div class="flex-1 h-[72%] bg-primary"></div>
+<div class="flex-1 h-[75%] bg-primary"></div>
+<!-- Hueco 30 Octubre -->
+<div class="flex-1 h-full border border-border-hairline" onmouseenter="selectCoverageDay(this, '30 Oct 2026', null, null, 'Sin datos suficientes (Interrupción enlace)')" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%226%22 height=%226%22&gt;&lt;path d=%22M0 6L6 0M0 0L6 6%22 stroke=%22rgba(19,35,43,0.3)%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></div>
+<!-- Noviembre reciente -->
+<div class="flex-1 h-[69%] bg-primary" onmouseenter="selectCoverageDay(this, '31 Oct 2026', '6,9', '21.804', 'Evaluado')"></div>
+<div class="flex-1 h-[74%] bg-primary" onmouseenter="selectCoverageDay(this, '01 Nov 2026', '7,4', '23.458', 'Evaluado')"></div>
+<!-- 02 Nov Seleccionado -->
+<div class="flex-1 h-[81%] bg-primary ring-2 ring-on-surface ring-offset-1 z-10 cursor-pointer" onmouseenter="selectCoverageDay(this, '02 Nov 2026', '8,1', '25.758', 'Evaluado · Seleccionado')"></div>
+<div class="flex-1 h-[76%] bg-primary" onmouseenter="selectCoverageDay(this, '03 Nov 2026', '7,6', '24.168', 'Evaluado')"></div>
+<div class="flex-1 h-[73%] bg-primary"></div>
+<div class="flex-1 h-[75%] bg-primary"></div>
+<div class="flex-1 h-[77%] bg-primary"></div>
+<div class="flex-1 h-[79%] bg-primary"></div>
+<div class="flex-1 h-[80%] bg-primary"></div>
+<div class="flex-1 h-[78%] bg-primary"></div>
+<div class="flex-1 h-[77%] bg-primary"></div>
+<div class="flex-1 h-[81%] bg-primary"></div>
+<div class="flex-1 h-[82%] bg-primary" onmouseenter="selectCoverageDay(this, '13 Nov 2026', '8,2', '26.076', 'Evaluado')"></div>
+</div>
+</div>
+<!-- Leyenda y Callout dinámico inferior -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between text-mono-table font-mono-table text-ink-secondary pt-space-xxs gap-space-xs">
+<div class="flex items-center space-x-space-md">
+<div class="flex items-center space-x-1.5">
+<span class="w-3 h-3 bg-primary inline-block rounded-[1px]"></span>
+<span>Evaluado (249 d)</span>
+</div>
+<div class="flex items-center space-x-1.5">
+<span class="w-3 h-3 border border-[#C8752A] inline-block rounded-[1px]"></span>
+<span>Parcial (31 d)</span>
+</div>
+<div class="flex items-center space-x-1.5">
+<span class="w-3 h-3 border border-border-hairline inline-block rounded-[1px]" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%224%22 height=%224%22&gt;&lt;path d=%22M0 4L4 0%22 stroke=%22%2313232B%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');"></span>
+<span>Sin datos suficientes (42 d)</span>
+</div>
+</div>
+<div class="bg-mist-bg px-space-sm py-0.5 rounded border border-border-hairline flex items-center space-x-space-xs transition-opacity duration-150" id="coverage-hover-card">
+<span class="text-on-surface font-medium" id="hover-date">02 nov 2026</span>
+<span class="text-border-hairline">·</span>
+<span id="hover-val">8,1 mm · 25.758 m³</span>
+<span class="text-border-hairline">·</span>
+<span class="text-primary font-medium" id="hover-status">Evaluado</span>
+</div>
+</div>
+</section>
+<!-- 3. FILA DE GRÁFICOS (2 COLUMNAS TÉCNICAS) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Gráfico 1: Pérdida Volumétrica Mensual (m³) -->
+<div class="bg-surface p-space-lg rounded-DEFAULT border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-sm uppercase tracking-wider text-ink-secondary">INTEGRAL MENSUAL</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Pérdida volumétrica mensual (m³)</h2>
+</div>
+<span class="font-mono-table text-mono-table text-ink-secondary bg-mist-bg px-2 py-0.5 rounded border border-border-hairline">
+              2026 (Ene – Nov)
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-ink-secondary mt-1">Cálculo integrado mensual basado en cota media operativa y modelo Priestley-Taylor.</p>
+</div>
+<!-- Área de Gráfico SVG Linework / Barras con Hatched Cap -->
+<div class="my-space-md w-full">
+<svg aria-label="Histograma mensual de evaporación volumétrica" class="w-full h-56 overflow-visible" viewBox="0 0 540 220">
+<!-- Gridlines Horizontales -->
+<line stroke="#13232B" stroke-dasharray="2 2" stroke-opacity="0.1" x1="45" x2="520" y1="20" y2="20"></line>
+<line stroke="#13232B" stroke-dasharray="2 2" stroke-opacity="0.1" x1="45" x2="520" y1="65" y2="65"></line>
+<line stroke="#13232B" stroke-dasharray="2 2" stroke-opacity="0.1" x1="45" x2="520" y1="110" y2="110"></line>
+<line stroke="#13232B" stroke-dasharray="2 2" stroke-opacity="0.1" x1="45" x2="520" y1="155" y2="155"></line>
+<line stroke="#13232B" stroke-opacity="0.25" x1="45" x2="520" y1="195" y2="195"></line>
+<!-- Eje Y (IBM Plex Mono es-CL) -->
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="24">600.000</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="69">450.000</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="114">300.000</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="159">150.000</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="198">0 m³</text>
+<!-- BARRAS (Ene - Nov) -->
+<!-- ENE: Máx 584.200 m³ (x=60, ancho=28) -->
+<rect fill="#0B6E79" height="167" width="26" x="62" y="28"></rect>
+<!-- Hatched cap para 3 días sin datos en Ene -->
+<rect fill="url(#inkHatchDense)" height="12" stroke="#13232B" stroke-opacity="0.3" stroke-width="0.5" width="26" x="62" y="24"></rect>
+<!-- Direct Callout Máx Enero -->
+<circle cx="75" cy="24" fill="#0B6E79" r="3"></circle>
+<line stroke="#13232B" stroke-opacity="0.4" stroke-width="1" x1="75" x2="105" y1="24" y2="12"></line>
+<line stroke="#13232B" stroke-opacity="0.4" stroke-width="1" x1="105" x2="185" y1="12" y2="12"></line>
+<text class="font-mono-table text-[11px] fill-on-surface font-semibold" x="110" y="9">Máx. 584.200 m³ · Ene 2026</text>
+<!-- FEB: 512.000 m³ -->
+<rect fill="#0B6E79" height="148" width="26" x="104" y="47"></rect>
+<!-- MAR: 430.000 m³ -->
+<rect fill="#0B6E79" height="125" width="26" x="146" y="70"></rect>
+<!-- ABR: 310.000 m³ -->
+<rect fill="#0B6E79" height="91" width="26" x="188" y="104"></rect>
+<!-- MAY: 215.000 m³ + Hatched cap por 5 días sin datos -->
+<rect fill="#0B6E79" height="57" width="26" x="230" y="138"></rect>
+<rect fill="url(#inkHatchDense)" height="12" stroke="#13232B" stroke-opacity="0.3" stroke-width="0.5" width="26" x="230" y="126"></rect>
+<!-- JUN: 145.000 m³ -->
+<rect fill="#0B6E79" height="42" width="26" x="272" y="153"></rect>
+<!-- JUL: 132.000 m³ (Mínimo invernal) -->
+<rect fill="#0B6E79" height="38" width="26" x="314" y="157"></rect>
+<!-- AGO: 178.000 m³ -->
+<rect fill="#0B6E79" height="52" width="26" x="356" y="143"></rect>
+<!-- SEP: 260.000 m³ -->
+<rect fill="#0B6E79" height="76" width="26" x="398" y="119"></rect>
+<!-- OCT: 388.000 m³ + Hatched cap (1 día sin datos) -->
+<rect fill="#0B6E79" height="113" width="26" x="440" y="82"></rect>
+<rect fill="url(#inkHatchDense)" height="5" stroke="#13232B" stroke-opacity="0.3" stroke-width="0.5" width="26" x="440" y="79"></rect>
+<!-- NOV: Parcial a la fecha (13 días) ~ 249.600 m³ -->
+<rect fill="#0B6E79" height="73" opacity="0.85" width="26" x="482" y="122"></rect>
+<rect fill="none" height="73" stroke="#C8752A" stroke-dasharray="2 2" stroke-width="1" width="26" x="482" y="122"></rect>
+<!-- Etiquetas Eje X -->
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="75" y="212">Ene</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="117" y="212">Feb</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="159" y="212">Mar</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="201" y="212">Abr</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="243" y="212">May</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="285" y="212">Jun</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="327" y="212">Jul</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="369" y="212">Ago</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="411" y="212">Sep</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="453" y="212">Oct</text>
+<text class="font-mono-table text-[11px] fill-ink-secondary font-medium" text-anchor="middle" x="495" y="212">Nov*</text>
+</svg>
+</div>
+<!-- Pie de Tarjeta / Resumen Técnico -->
+<div class="pt-space-xs border-t border-border-hairline flex items-baseline justify-between">
+<span class="font-body-sm text-body-sm text-ink-secondary">Volumen total acumulado 2026:</span>
+<span class="font-mono-metric text-mono-metric text-on-surface font-semibold">3.412.800 <span class="font-mono-table text-body-md text-ink-secondary font-normal">m³</span></span>
+</div>
+</div>
+<!-- Gráfico 2: Comparación de Temporadas (Ciclo Hidrológico) -->
+<div class="bg-surface p-space-lg rounded-DEFAULT border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-sm uppercase tracking-wider text-ink-secondary">CURVA ACUMULADA ANUAL</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5">Comparación de temporadas</h2>
+</div>
+<div class="bg-mist-bg px-2 py-0.5 rounded border border-border-hairline font-mono-table text-mono-table text-primary font-medium">
+              Δ +4,2 % vs. 2024–25
+            </div>
+</div>
+<p class="font-body-sm text-body-sm text-ink-secondary mt-1">Evaporación acumulada (mm) por día del año hidrológico (base 01 oct).</p>
+</div>
+<!-- Linework Chart sin Leyenda Flotante (Etiquetado Directo) -->
+<div class="my-space-md w-full">
+<svg aria-label="Curvas acumuladas de temporadas hidrológicas" class="w-full h-56 overflow-hidden" viewBox="0 0 540 220"><line stroke="#13232B" stroke-dasharray="2 2" stroke-opacity="0.1" x1="45" x2="520" y1="20" y2="20"></line><line stroke="#13232B" stroke-dasharray="2 2" stroke-opacity="0.1" x1="45" x2="520" y1="65" y2="65"></line><line stroke="#13232B" stroke-dasharray="2 2" stroke-opacity="0.1" x1="45" x2="520" y1="110" y2="110"></line><line stroke="#13232B" stroke-dasharray="2 2" stroke-opacity="0.1" x1="45" x2="520" y1="155" y2="155"></line><line stroke="#13232B" stroke-opacity="0.25" x1="45" x2="520" y1="195" y2="195"></line><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="24">1.600</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="69">1.200</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="114">800</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="159">400</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="end" x="40" y="198">0 mm</text><path d="M 50 195 C 100 185, 140 160, 190 120 C 240 85, 290 65, 340 50 C 380 42, 420 38, 470 34" fill="none" stroke="#13232B" stroke-dasharray="3 3" stroke-opacity="0.45" stroke-width="1.75"></path><circle cx="470" cy="34" fill="#13232B" fill-opacity="0.45" r="2.5"></circle><text class="font-mono-table text-[11px] fill-ink-secondary font-medium" text-anchor="end" x="515" y="26">Temporada 2024–25 (1.520 mm)</text><path d="M 50 195 C 75 188, 105 178, 125 158" fill="none" stroke="#0B6E79" stroke-linecap="round" stroke-width="2.5"></path><circle cx="125" cy="158" fill="#0B6E79" r="3.5"></circle><line stroke="#0B6E79" stroke-width="1" x1="125" x2="155" y1="158" y2="140"></line><line stroke="#0B6E79" stroke-width="1" x1="155" x2="270" y1="140" y2="140"></line><text class="font-mono-table text-[11px] fill-primary font-semibold" x="160" y="135">Temporada 2025–26: 312,4 mm (13 nov)</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="50" y="212">Oct</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="90" y="212">Nov</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="130" y="212">Dic</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="170" y="212">Ene</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="210" y="212">Feb</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="250" y="212">Mar</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="290" y="212">Abr</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="330" y="212">May</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="370" y="212">Jun</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="410" y="212">Jul</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="450" y="212">Ago</text><text class="font-mono-table text-[11px] fill-ink-secondary" text-anchor="middle" x="490" y="212">Sep</text></svg>
+</div>
+<!-- Pie de Tarjeta con anotación de ingeniería -->
+<div class="pt-space-xs border-t border-border-hairline flex items-center justify-between font-body-sm text-body-sm text-ink-secondary">
+<span>Diferencial a la fecha: <strong class="text-on-surface font-mono-table">+12,6 mm</strong></span>
+<span class="font-body-sm text-label-sm">Ciclo hidrológico oficial DGA</span>
+</div>
+</div>
+</section>
+<!-- 4. TABLA DE DATOS "REGISTROS DIARIOS" Y PANEL LATERAL / DRAWER DE TRAZABILIDAD -->
+<section class="relative bg-surface rounded-DEFAULT border border-border-hairline overflow-hidden">
+<!-- Encabezado de la Sección de Registros -->
+<div class="p-space-md border-b border-border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Registros diarios de la serie</h3>
+<p class="font-body-sm text-body-sm text-ink-secondary">Telemetría consolidada a cota de las 07:00 CLT · Formato numérico oficial es-CL</p>
+</div>
+<div class="flex items-center space-x-space-xs">
+<span class="font-mono-table text-mono-table text-ink-secondary">Total: 291 filas</span>
+<button class="inline-flex items-center space-x-1 px-space-sm h-8 bg-mist-bg hover:bg-surface-variant border border-border-hairline rounded-DEFAULT font-body-sm text-label-sm font-medium transition-colors text-on-surface" onclick="toggleDrawer(true)" type="button">
+<span class="material-symbols-outlined text-[16px] text-primary">schema</span>
+<span>Ver Trazabilidad 02 Nov</span>
+</button>
+</div>
+</div>
+<!-- Tabla Técnica Limpia (Sin Cebras, Hairlines, Numeric Right-Aligned) -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-hairline bg-mist-bg">
+<th class="py-space-xs px-space-md font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider" scope="col">Fecha</th>
+<th class="py-space-xs px-space-md font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider text-right" scope="col">Evaporación</th>
+<th class="py-space-xs px-space-md font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider text-right" scope="col">Superficie</th>
+<th class="py-space-xs px-space-md font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider text-right" scope="col">Pérdida</th>
+<th class="py-space-xs px-space-md font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider text-right" scope="col">Cota</th>
+<th class="py-space-xs px-space-md font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider text-center" scope="col">Calidad</th>
+<th class="py-space-xs px-space-md font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider text-center" scope="col">Versión Modelo</th>
+<th class="py-space-xs px-space-md font-label-caps text-label-caps text-ink-secondary uppercase tracking-wider text-right" scope="col">Acción / Trazabilidad</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-hairline font-body-sm text-body-sm">
+<!-- FILA 1: SELECCIONADA / ACTIVA (02 nov 2026) -->
+<tr class="bg-huasco-tint hover:bg-mist-bg transition-colors cursor-pointer" onclick="toggleDrawer(true)">
+<td class="py-space-sm px-space-md font-body-md font-medium text-on-surface whitespace-nowrap flex items-center space-x-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>02 nov 2026</span>
+</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right font-medium">8,1 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,18 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right font-medium">25.758 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,42 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+                  Evaluado
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="inline-flex items-center space-x-1 font-body-sm text-label-sm font-semibold text-primary hover:underline" type="button">
+<span>Ver trazabilidad</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</td>
+</tr>
+<!-- FILA 2: 01 nov 2026 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-on-surface whitespace-nowrap">01 nov 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">7,4 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,17 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">23.458 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,38 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+                  Evaluado
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-ink-secondary hover:text-primary font-body-sm text-label-sm" onclick="toggleDrawer(true)" type="button">Inspeccionar</button>
+</td>
+</tr>
+<!-- FILA 3: 31 oct 2026 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-on-surface whitespace-nowrap">31 oct 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">6,9 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,16 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">21.804 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,35 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+                  Evaluado
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-ink-secondary hover:text-primary font-mono-table text-label-sm" type="button">Inspeccionar</button>
+</td>
+</tr>
+<!-- FILA 4: 30 oct 2026 (SIN DATOS SUFICIENTES - VOID) -->
+<tr class="bg-mist-bg/60 hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-ink-secondary whitespace-nowrap">30 oct 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">—</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">—</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">—</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">—</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table text-on-surface border border-border-hairline" style="background-image: url('data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%224%22 height=%224%22&gt;&lt;path d=%22M0 4L4 0%22 stroke=%22%2313232B%22 stroke-width=%221%22/&gt;&lt;/svg&gt;');">
+                  Sin datos suficientes
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">—</td>
+<td class="py-space-sm px-space-md text-right font-mono-table text-label-sm text-ink-secondary">Vacío telemétrico</td>
+</tr>
+<!-- FILA 5: 29 oct 2026 (PARCIAL - COBRE) -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-on-surface whitespace-nowrap">29 oct 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">6,5 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,15 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">20.475 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,30 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table text-[#C8752A] border border-[#C8752A] bg-transparent">
+                  Parcial
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-ink-secondary hover:text-primary font-mono-table text-label-sm" type="button">Inspeccionar</button>
+</td>
+</tr>
+<!-- FILA 6: 28 oct 2026 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-on-surface whitespace-nowrap">28 oct 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">6,3 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,15 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">19.845 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,28 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+                  Evaluado
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-ink-secondary hover:text-primary font-mono-table text-label-sm" type="button">Inspeccionar</button>
+</td>
+</tr>
+<!-- FILA 7: 27 oct 2026 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-on-surface whitespace-nowrap">27 oct 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">6,1 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,14 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">19.154 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,24 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+                  Evaluado
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-ink-secondary hover:text-primary font-mono-table text-label-sm" type="button">Inspeccionar</button>
+</td>
+</tr>
+<!-- FILA 8: 26 oct 2026 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-on-surface whitespace-nowrap">26 oct 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">5,9 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,14 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">18.526 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,20 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+                  Evaluado
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-ink-secondary hover:text-primary font-mono-table text-label-sm" type="button">Inspeccionar</button>
+</td>
+</tr>
+<!-- FILA 9: 25 oct 2026 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-on-surface whitespace-nowrap">25 oct 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">5,8 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,13 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">18.154 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,16 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+                  Evaluado
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-ink-secondary hover:text-primary font-mono-table text-label-sm" type="button">Inspeccionar</button>
+</td>
+</tr>
+<!-- FILA 10: 24 oct 2026 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-sm px-space-md font-body-md text-on-surface whitespace-nowrap">24 oct 2026</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">5,7 mm</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">3,12 km²</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-on-surface text-right">17.784 m³</td>
+<td class="py-space-sm px-space-md font-mono-table text-mono-table text-ink-secondary text-right">640,12 m</td>
+<td class="py-space-sm px-space-md text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+                  Evaluado
+                </span>
+</td>
+<td class="py-space-sm px-space-md text-center font-mono-table text-mono-table text-ink-secondary">PT v1.2</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-ink-secondary hover:text-primary font-mono-table text-label-sm" type="button">Inspeccionar</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Paginación Operativa -->
+<div class="p-space-sm border-t border-border-hairline flex flex-col sm:flex-row items-center justify-between gap-space-sm bg-mist-bg">
+<span class="font-mono-table text-mono-table text-ink-secondary">Mostrando 1–10 de 291 registros</span>
+<div class="flex items-center space-x-1">
+<button class="px-space-sm h-8 bg-surface border border-border-hairline rounded-DEFAULT font-body-sm text-body-sm text-ink-secondary opacity-50 cursor-not-allowed" disabled="" type="button">Anterior</button>
+<button class="w-8 h-8 bg-primary text-on-primary rounded-DEFAULT font-mono-table text-mono-table font-semibold" type="button">1</button>
+<button class="w-8 h-8 bg-surface border border-border-hairline text-on-surface hover:bg-mist-bg rounded-DEFAULT font-mono-table text-mono-table" type="button">2</button>
+<button class="w-8 h-8 bg-surface border border-border-hairline text-on-surface hover:bg-mist-bg rounded-DEFAULT font-mono-table text-mono-table" type="button">3</button>
+<span class="px-1 text-ink-secondary font-mono-table">...</span>
+<button class="w-8 h-8 bg-surface border border-border-hairline text-on-surface hover:bg-mist-bg rounded-DEFAULT font-mono-table text-mono-table" type="button">30</button>
+<button class="px-space-sm h-8 bg-surface border border-border-hairline rounded-DEFAULT font-body-sm text-body-sm text-on-surface hover:bg-mist-bg" type="button">Siguiente</button>
+</div>
+</div>
+</section>
+</div>
+<!-- 5. DRAWER LATERAL DERECHO INTERACTIVO "TRAZABILIDAD DEL 02 NOV 2026" -->
+<!-- Backdrop semi-transparente -->
+<div class="fixed inset-0 bg-inverse-surface/30 z-50 transition-opacity hidden" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+<!-- Contenedor del Drawer (Plane 2 / Utilitarian Cartographic Panel) -->
+<aside class="fixed top-0 right-0 h-full w-full max-w-[480px] bg-surface z-50 shadow-xl border-l border-border-hairline flex flex-col justify-between transition-transform duration-200 ease-out translate-x-0 translate-x-full" id="traceability-drawer">
+<!-- Encabezado del Drawer -->
+<div class="p-space-lg border-b border-border-hairline bg-surface">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-label-caps text-label-sm uppercase tracking-wider text-ink-secondary">REGISTRO SELECCIONADO</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono-table font-medium bg-huasco-tint text-primary border border-primary/30">
+              Evaluado (PT v1.2)
+            </span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Trazabilidad del registro</h2>
+<p class="font-mono-table text-body-sm text-on-surface font-semibold">02 nov 2026 · Día 306 del ciclo</p>
+</div>
+<button class="p-1 rounded hover:bg-mist-bg text-ink-secondary hover:text-on-surface transition-colors" onclick="toggleDrawer(false)" title="Cerrar panel" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+</div>
+<!-- Contenido Scrollable con Metodología y Parámetros Rigurosos -->
+<div class="flex-1 overflow-y-auto p-space-lg flex flex-col space-y-space-lg font-body-sm text-body-sm">
+<!-- SECCIÓN 1: Parámetros Meteorológicos de Entrada -->
+<div class="flex flex-col space-y-space-xs">
+<div class="flex items-center justify-between border-b border-border-hairline pb-1">
+<span class="font-label-caps text-label-sm uppercase tracking-wider text-ink-secondary">REGISTRO SELECCIONADO</span>
+<span class="font-mono-table text-label-sm text-ink-secondary">TIMESTAMP CLT</span>
+</div>
+<div class="flex flex-col space-y-2 pt-1 font-mono-table text-mono-table">
+<div class="p-2 bg-mist-bg rounded border border-border-hairline flex flex-col">
+<div class="flex justify-between items-baseline">
+<span class="text-ink-secondary">Radiación Neta (Rn):</span>
+<span class="text-on-surface font-semibold text-body-sm">19,8 MJ/m²/día</span>
+</div>
+<span class="text-label-sm text-ink-secondary mt-0.5">Estación Vallenar DGA 03803001 · 02 nov 23:59 UTC-3</span>
+</div>
+<div class="p-2 bg-mist-bg rounded border border-border-hairline flex flex-col">
+<div class="flex justify-between items-baseline">
+<span class="text-ink-secondary">Temperatura Media (T):</span>
+<span class="text-on-surface font-semibold text-body-sm">21,4 °C</span>
+</div>
+<span class="text-label-sm text-ink-secondary mt-0.5">API Agroclima Huasco (Sensor NTC) · 02 nov 23:50</span>
+</div>
+<div class="p-2 bg-mist-bg rounded border border-border-hairline flex flex-col">
+<div class="flex justify-between items-baseline">
+<span class="text-ink-secondary">Presión Atmosférica (P):</span>
+<span class="text-on-surface font-semibold text-body-sm">93,5 kPa</span>
+</div>
+<span class="text-label-sm text-ink-secondary mt-0.5">Barómetro Santa Juana Caseta Control · 02 nov 23:55</span>
+</div>
+<div class="p-2 bg-mist-bg rounded border border-border-hairline flex flex-col">
+<div class="flex justify-between items-baseline">
+<span class="text-ink-secondary">Flujo Calor Suelo/Agua (G):</span>
+<span class="text-on-surface font-semibold text-body-sm">1,1 MJ/m²/día</span>
+</div>
+<span class="text-label-sm text-ink-secondary mt-0.5">Estimación empírica balance calórico DGA</span>
+</div>
+<div class="p-2 bg-mist-bg rounded border border-border-hairline flex flex-col">
+<div class="flex justify-between items-baseline">
+<span class="text-ink-secondary">Coeficiente α (Priestley-Taylor):</span>
+<span class="text-primary font-semibold text-body-sm">1,26</span>
+</div>
+<span class="text-label-sm text-ink-secondary mt-0.5">Constante calibrada cuenca Huasco (Sin advección árida)</span>
+</div>
+</div>
+</div>
+<!-- SECCIÓN 2: Geometría y Cota del Embalse -->
+<div class="flex flex-col space-y-space-xs">
+<div class="flex items-center justify-between border-b border-border-hairline pb-1">
+<span class="font-label-caps text-label-sm uppercase tracking-wider text-ink-secondary">REGISTRO SELECCIONADO</span>
+<span class="font-mono-table text-label-sm text-ink-secondary">SENSOR DGA</span>
+</div>
+<div class="bg-mist-bg p-space-sm rounded border border-border-hairline flex flex-col space-y-1.5 font-mono-table text-mono-table">
+<div class="flex justify-between items-baseline">
+<span class="text-ink-secondary">Cota leída:</span>
+<span class="text-on-surface font-semibold text-body-sm">640,42 m s.n.m.</span>
+</div>
+<span class="text-label-sm text-ink-secondary">Sensor presión hidrostática DGA 03803001-2 · 06:05 CLT</span>
+<div class="pt-2 border-t border-border-hairline flex justify-between items-baseline">
+<span class="text-ink-secondary">Curva Nivel-Área:</span>
+<span class="text-on-surface">Polinomio DGA-JVRH 2021</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="text-ink-secondary">Espejo de agua resultante:</span>
+<span class="text-primary font-semibold text-body-sm">3,18 km² (318 ha)</span>
+</div>
+</div>
+</div>
+<!-- SECCIÓN 3: Ecuación y Deducción Algorítmica -->
+<div class="flex flex-col space-y-space-xs">
+<div class="flex items-center justify-between border-b border-border-hairline pb-1">
+<span class="font-label-caps text-label-sm uppercase tracking-wider text-ink-secondary">REGISTRO SELECCIONADO</span>
+<span class="font-mono-table text-label-sm text-primary">PT INTEGRATOR</span>
+</div>
+<div class="bg-surface border border-border-hairline p-space-sm rounded flex flex-col space-y-2">
+<div class="font-mono-table text-body-sm text-on-surface bg-mist-bg p-2 rounded border border-border-hairline">
+            E = α · [Δ / (Δ + γ)] · [(Rn - G) / λ] = <strong>8,1 mm/día</strong>
+</div>
+<div class="font-mono-table text-label-sm text-ink-secondary">
+            Δ = 0,154 kPa/°C · γ = 0,066 kPa/°C · λ = 2,45 MJ/kg
+          </div>
+<div class="pt-2 border-t border-border-hairline font-mono-table text-body-sm flex justify-between items-baseline">
+<span class="text-ink-secondary">Pérdida volumétrica diaria:</span>
+<span class="text-on-surface font-bold text-headline-sm">25.758 m³</span>
+</div>
+<p class="font-mono-table text-[11px] text-ink-secondary">
+            V = 8,1 mm × 3,18 km² × 1.000 = 25.758 m³/día
+          </p>
+</div>
+</div>
+<!-- Hash Criptográfico y Run ID -->
+<div class="p-space-sm bg-mist-bg rounded border border-border-hairline font-mono-table text-label-sm text-ink-secondary flex flex-col space-y-1">
+<div class="flex justify-between items-center">
+<span>SHA-256 Checksum:</span>
+<span class="text-on-surface font-mono">4f8b91a27e3d8c001f</span>
+</div>
+<div class="flex justify-between items-center">
+<span>Algoritmo / Run ID:</span>
+<span class="text-on-surface font-mono">#84920 (Cluster DGA-R3)</span>
+</div>
+</div>
+</div>
+<!-- Pie del Drawer con Acciones -->
+<div class="p-space-md border-t border-border-hairline bg-surface flex items-center justify-between">
+<button class="px-space-md h-9 bg-surface hover:bg-mist-bg border border-border-hairline rounded-DEFAULT font-body-sm text-body-sm text-on-surface transition-colors" onclick="toggleDrawer(false)" type="button">
+        Cerrar panel
+      </button>
+<button class="inline-flex items-center space-x-1.5 px-space-md h-9 bg-primary hover:bg-[#07464d] text-on-primary rounded-DEFAULT font-body-sm text-body-sm font-semibold transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span>Descargar JSON de cálculo</span>
+</button>
+</div>
+</aside>
+</div></main><footer class="fixed bottom-0 left-0 w-full h-8 bg-mist-bg border-t border-border-hairline z-40 flex items-center justify-center px-margin-desktop"><div class="max-w-[1440px] w-full flex items-center justify-between text-ink-secondary font-body-sm text-body-sm"><div class="flex items-center space-x-space-xs"><span class="material-symbols-outlined text-[14px] text-tertiary">info</span><p class="truncate">Estimaciones experimentales, no oficiales. No aptas por sí solas para la operación del embalse.</p></div><div class="font-mono-table text-label-sm uppercase tracking-wider text-ink-secondary hidden sm:block">JVRH · DGA Red R3</div></div></footer>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

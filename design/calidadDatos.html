@@ -1,0 +1,679 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "mist-bg": "#F2F5F4", "surface-bright": "#f4faff", "surface-container-low": "#e8f6ff", "on-primary-fixed-variant": "#004f57", "surface-container-lowest": "#ffffff", "inverse-on-surface": "#e2f3fe", "surface-dim": "#cbdde7", "tertiary": "#71400d", "border-hairline": "rgba(19, 35, 43, 0.12)", "on-primary": "#ffffff", "surface-tint": "#006973", "surface-container": "#dff0fc", "on-tertiary": "#ffffff", "on-secondary-container": "#6f3900", "on-error-container": "#93000a", "on-tertiary-container": "#ffdabe", "on-tertiary-fixed": "#2e1500", "secondary-container": "#fda052", "primary-fixed-dim": "#84d3df", "on-surface-variant": "#3f484a", "secondary-fixed-dim": "#ffb77f", "ink-secondary": "rgba(19, 35, 43, 0.65)", "on-primary-fixed": "#001f24", "on-primary-container": "#9fedfa", "on-secondary-fixed-variant": "#6f3800", "primary": "#00545d", "outline": "#6f797b", "primary-container": "#0b6e79", "surface-variant": "#d4e5f0", "huasco-tint": "rgba(11, 110, 121, 0.08)", "surface": "#FFFFFF", "on-secondary": "#ffffff", "secondary": "#924c00", "tertiary-fixed": "ffdcc2", "on-background": "#0d1d25", "error-container": "#ffdad6", "error": "#ba1a1a", "on-secondary-fixed": "#2f1500", "tertiary-container": "#8d5724", "background": "#f4faff", "primary-fixed": "#a0effc", "surface-container-high": "#d9ebf6", "outline-variant": "#bec8ca", "on-error": "#ffffff", "inverse-surface": "#23323b", "ink-hatch": "rgba(19, 35, 43, 0.25)", "on-tertiary-fixed-variant": "#6b3b08", "on-surface": "#0d1d25", "surface-container-highest": "#d4e5f0", "tertiary-fixed-dim": "#feb87c", "secondary-fixed": "#ffdcc4", "inverse-primary": "#84d3df" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.75rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.5rem", "space-xl": "2rem", "space-xxl": "2.5rem", "margin": "1rem", "space-xxs": "0.25rem", "space-md": "1rem" }, "fontFamily": { "headline-lg": ["Public Sans"], "label-sm": ["Public Sans"], "body-sm": ["Public Sans"], "headline-lg-mobile": ["Public Sans"], "mono-metric": ["IBM Plex Mono"], "headline-xl": ["IBM Plex Mono"], "mono-table": ["IBM Plex Mono"], "headline-sm": ["Public Sans"], "headline-md": ["Public Sans"], "label-caps": ["Public Sans"], "body-lg": ["Public Sans"], "body-md": ["Public Sans"], "mono-body": ["IBM Plex Mono"] }, "fontSize": { "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "mono-metric": ["24px", { "lineHeight": "32px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500" }], "mono-table": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "22.5px", "fontWeight": "400" }], "mono-body": ["13px", { "lineHeight": "18px", "fontWeight": "400" }] } } } };</script></head><body class="bg-mist-bg font-body-md text-on-surface min-h-screen antialiased selection:bg-primary-container selection:text-on-primary"><header class="bg-surface border-b border-ink/10 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+    <!-- Brand -->
+    <div class="flex flex-col justify-center shrink-0">
+      <span class="font-semibold text-base text-ink tracking-tight leading-tight">Santa Juana · Evaporación</span>
+      <span class="font-mono text-xs text-ink/65 leading-tight">Embalse R3-07 · Cuenca del río Huasco</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center space-x-1 h-full">
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Panel</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Histórico</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-huasco text-huasco font-medium text-sm transition-colors">Calidad de datos</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Satélite</a>
+    </nav>
+
+    <!-- Meta / User -->
+    <div class="flex items-center space-x-4 shrink-0">
+      <div class="flex items-center space-x-2 text-xs font-mono text-ink/65">
+        <span class="inline-block w-2 h-2 rounded-full bg-huasco"></span>
+        <span>Actualizado 14 nov 2026 · 06:12</span>
+      </div>
+      <div class="flex items-center space-x-2 border-l border-ink/10 pl-4">
+        <div class="w-8 h-8 rounded-full bg-surface-container-high border border-ink/10 flex items-center justify-center text-xs font-semibold text-ink">HM</div>
+      </div>
+    </div>
+  </div>
+</header><main class="w-full pb-12 min-h-screen bg-mist-bg"><div class="flex flex-col w-full">
+<!-- Top SVG Hatch Pattern Definition for Cartographic Data Voids -->
+<svg aria-hidden="true" class="hidden" focusable="false">
+<defs>
+<pattern height="6" id="hatch-ink" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="6">
+<line stroke="rgba(19, 35, 43, 0.3)" stroke-width="1.2" x1="0" x2="0" y1="0" y2="6"></line>
+</pattern>
+<pattern height="4" id="hatch-ink-dense" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse" width="4">
+<line stroke="rgba(19, 35, 43, 0.35)" stroke-width="1" x1="0" x2="0" y1="0" y2="4"></line>
+</pattern>
+</defs>
+</svg>
+<div class="max-w-[1440px] w-full mx-auto px-margin-desktop py-space-xl flex flex-col space-y-space-xl">
+<!-- 1. Encabezado de la página: Título de sección + Auditoría técnica -->
+
+<!-- 2. Fila de 3 Tarjetas de Métricas Resumidas (Summary Tiles) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-desktop">
+<!-- Card 1: Cobertura del período -->
+<div class="bg-surface rounded p-space-lg border border-border-hairline flex flex-col justify-between space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-ink-secondary">Cobertura del período</span>
+<span class="h-[22px] px-2 rounded-full border border-primary/30 bg-huasco-tint text-primary text-label-sm font-medium inline-flex items-center">Evaluado</span>
+</div>
+<div class="flex items-baseline space-x-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface">85,6</span>
+<span class="font-mono-metric text-mono-metric text-ink-secondary">%</span>
+</div>
+<div class="flex flex-col space-y-space-xxs pt-space-xxs border-t border-border-hairline">
+<div class="flex justify-between items-center text-body-sm">
+<span class="font-body-sm text-body-sm text-ink-secondary">Completitud temporal:</span>
+<span class="font-mono-table text-mono-table text-on-surface font-headline-sm">249 de 291 días evaluados</span>
+</div>
+<span class="text-label-sm text-ink-secondary">Criterio PT v1.2: balance radiativo completo</span>
+</div>
+</div>
+<!-- Card 2: Días sin datos suficientes -->
+<div class="bg-surface rounded p-space-lg border border-border-hairline flex flex-col justify-between space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-ink-secondary">Días sin datos suficientes</span>
+<span class="h-[22px] px-2 rounded-full border border-on-surface/20 text-label-sm font-medium text-on-surface inline-flex items-center gap-1.5" style="background-image: repeating-linear-gradient(45deg, rgba(19, 35, 43, 0.06), rgba(19, 35, 43, 0.06) 2px, transparent 2px, transparent 6px);"><span class="w-2 h-2 border border-on-surface/30 inline-block" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1px, transparent 1px, transparent 3px);"></span>Sin datos</span>
+</div>
+<div class="flex items-baseline space-x-space-xs">
+<span class="font-headline-xl text-headline-xl text-on-surface">42</span>
+<span class="font-mono-metric text-mono-metric text-ink-secondary">días</span>
+</div>
+<div class="flex flex-col space-y-space-xxs pt-space-xxs border-t border-border-hairline">
+<div class="flex justify-between items-center text-body-sm">
+<span class="font-body-sm text-body-sm text-ink-secondary">Incidencia:</span>
+<span class="font-mono-table text-mono-table text-on-surface font-headline-sm">Vacíos en radiación o nivel DGA</span>
+</div>
+<span class="text-label-sm text-ink-secondary"><span class="font-mono-table">14,4 %</span> de la serie total excluida de cálculo</span>
+</div>
+</div>
+<!-- Card 3: Días parciales -->
+<div class="bg-surface rounded p-space-lg border border-border-hairline flex flex-col justify-between space-y-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-ink-secondary">Días parciales</span>
+<span class="h-[22px] px-2 rounded-full border border-secondary text-secondary text-label-sm font-medium inline-flex items-center">Parcial</span>
+</div>
+<div class="flex items-baseline space-x-space-xs">
+<span class="font-headline-xl text-headline-xl text-secondary">9</span>
+<span class="font-mono-metric text-mono-metric text-ink-secondary">días</span>
+</div>
+<div class="flex flex-col space-y-space-xxs pt-space-xxs border-t border-border-hairline">
+<div class="flex justify-between items-center text-body-sm">
+<span class="font-body-sm text-body-sm text-ink-secondary">Método de imputación:</span>
+<span class="font-mono-table text-mono-table text-on-surface font-headline-sm">Imputación secundaria Vallenar</span>
+</div>
+<span class="text-label-sm text-ink-secondary">Incertidumbre asociada: <span class="font-mono-table">± 0,8 mm/día</span></span>
+</div>
+</div>
+</section>
+<!-- 3. Tarjeta Destacada: Cobertura 2026 — Matriz Diaria (Heatmap Anual) -->
+<section class="bg-surface rounded border border-border-hairline p-space-lg flex flex-col space-y-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-xs border-b border-border-hairline pb-space-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Matriz diaria de cobertura 2026</h2>
+<p class="font-body-sm text-body-sm text-ink-secondary">Evaluación diaria del balance energético según suficiencia de variables meteorológicas y cota DGA del embalse.</p>
+</div>
+<div class="text-label-sm text-ink-secondary bg-mist-bg px-space-sm py-1 rounded">Resolución: 1 celda = <span class="font-mono-table">24 h (00:00–23:59 CLT)</span></div>
+</div>
+<!-- Calendar Matrix Grid: 12 months with day cells (1 to 31) -->
+<div class="overflow-x-auto pb-space-xs">
+<div class="min-w-[1020px] flex flex-col space-y-2">
+<!-- Calendar Days Index Header -->
+<div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center pb-1 text-center font-mono-table text-[10px] text-ink-secondary">
+<span class="text-left font-label-caps text-label-caps uppercase text-ink-secondary">Mes</span>
+<span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span><span>09</span><span>10</span>
+<span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+<span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span>31</span>
+</div>
+<!-- Heatmap Matrix Construction via strict JS-backed rendering block -->
+<div class="flex flex-col space-y-1.5 font-mono-table text-mono-table" id="annual-matrix"><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">ENE</span><span class="w-full h-5 bg-[#00545D]" title="1 ENE 2026 · Evaluado: 6,5 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="2 ENE 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="3 ENE 2026 · Evaluado: 7,1 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="4 ENE 2026 · Evaluado: 7,4 mm/día"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="5 ENE 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="6 ENE 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="7 ENE 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="8 ENE 2026 · Sin datos suficientes"></span><span class="w-full h-5 bg-[#00545D]" title="9 ENE 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="10 ENE 2026 · Evaluado: 7,1 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="11 ENE 2026 · Evaluado: 7,4 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="12 ENE 2026 · Evaluado: 7,7 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="13 ENE 2026 · Evaluado: 8,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="14 ENE 2026 · Evaluado: 6,2 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="15 ENE 2026 · Evaluado: 6,5 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="16 ENE 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="17 ENE 2026 · Evaluado: 7,1 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="18 ENE 2026 · Evaluado: 7,4 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="19 ENE 2026 · Evaluado: 7,7 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="20 ENE 2026 · Evaluado: 8,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="21 ENE 2026 · Evaluado: 6,2 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="22 ENE 2026 · Evaluado: 6,5 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="23 ENE 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="24 ENE 2026 · Evaluado: 7,1 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="25 ENE 2026 · Evaluado: 7,4 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="26 ENE 2026 · Evaluado: 7,7 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="27 ENE 2026 · Evaluado: 8,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="28 ENE 2026 · Evaluado: 6,2 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="29 ENE 2026 · Evaluado: 6,5 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="30 ENE 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="31 ENE 2026 · Evaluado: 7,1 mm/día"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">FEB</span><span class="w-full h-5 bg-[#00545D]" title="1 FEB 2026 · Evaluado: 7,4 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="2 FEB 2026 · Evaluado: 7,7 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="3 FEB 2026 · Evaluado: 8,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="4 FEB 2026 · Evaluado: 6,2 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="5 FEB 2026 · Evaluado: 6,5 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="6 FEB 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="7 FEB 2026 · Evaluado: 7,1 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="8 FEB 2026 · Evaluado: 7,4 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="9 FEB 2026 · Evaluado: 7,7 mm/día"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="10 FEB 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="11 FEB 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="12 FEB 2026 · Sin datos suficientes"></span><span class="w-full h-5 bg-[#00545D]" title="13 FEB 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="14 FEB 2026 · Evaluado: 7,1 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="15 FEB 2026 · Evaluado: 7,4 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="16 FEB 2026 · Evaluado: 7,7 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="17 FEB 2026 · Evaluado: 8,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="18 FEB 2026 · Evaluado: 6,2 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="19 FEB 2026 · Evaluado: 6,5 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="20 FEB 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="21 FEB 2026 · Evaluado: 7,1 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="22 FEB 2026 · Evaluado: 7,4 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="23 FEB 2026 · Evaluado: 7,7 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="24 FEB 2026 · Evaluado: 8,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="25 FEB 2026 · Evaluado: 6,2 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="26 FEB 2026 · Evaluado: 6,5 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="27 FEB 2026 · Evaluado: 6,8 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="28 FEB 2026 · Evaluado: 7,1 mm/día"></span><span class="w-full h-5 bg-transparent"></span><span class="w-full h-5 bg-transparent"></span><span class="w-full h-5 bg-transparent"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">MAR</span><span class="w-full h-5 bg-[#0B6E79]/75" title="1 MAR 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="2 MAR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="3 MAR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 border-2 border-secondary bg-surface" title="4 MAR 2026 · Parcial (Imputación)"></span><span class="w-full h-5 border-2 border-secondary bg-surface" title="5 MAR 2026 · Parcial (Imputación)"></span><span class="w-full h-5 bg-[#00545D]" title="6 MAR 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="7 MAR 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="8 MAR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="9 MAR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="10 MAR 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="11 MAR 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="12 MAR 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="13 MAR 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="14 MAR 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="15 MAR 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="16 MAR 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="17 MAR 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="18 MAR 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="19 MAR 2026 · Sin datos suficientes"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="20 MAR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="21 MAR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="22 MAR 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="23 MAR 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="24 MAR 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="25 MAR 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="26 MAR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="27 MAR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="28 MAR 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="29 MAR 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="30 MAR 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="31 MAR 2026 · Evaluado: 4,4 mm/día"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">ABR</span><span class="w-full h-5 bg-[#0B6E79]/75" title="1 ABR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="2 ABR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="3 ABR 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="4 ABR 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="5 ABR 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="6 ABR 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="7 ABR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="8 ABR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="9 ABR 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="10 ABR 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="11 ABR 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="12 ABR 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="13 ABR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="14 ABR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="15 ABR 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="16 ABR 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="17 ABR 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="18 ABR 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="19 ABR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="20 ABR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="21 ABR 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="22 ABR 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="23 ABR 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="24 ABR 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="25 ABR 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="26 ABR 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="27 ABR 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="28 ABR 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="29 ABR 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="30 ABR 2026 · Sin datos suficientes"></span><span class="w-full h-5 bg-transparent"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">MAY</span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="1 MAY 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="2 MAY 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="3 MAY 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="4 MAY 2026 · Sin datos suficientes"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="5 MAY 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="6 MAY 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="7 MAY 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="8 MAY 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="9 MAY 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="10 MAY 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="11 MAY 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="12 MAY 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="13 MAY 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="14 MAY 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="15 MAY 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="16 MAY 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="17 MAY 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="18 MAY 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="19 MAY 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="20 MAY 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="21 MAY 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="22 MAY 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="23 MAY 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="24 MAY 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="25 MAY 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="26 MAY 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="27 MAY 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="28 MAY 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="29 MAY 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="30 MAY 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="31 MAY 2026 · Evaluado: 2,4 mm/día"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">JUN</span><span class="w-full h-5 bg-[#0B6E79]/40" title="1 JUN 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="2 JUN 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="3 JUN 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="4 JUN 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="5 JUN 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="6 JUN 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="7 JUN 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="8 JUN 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="9 JUN 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="10 JUN 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="11 JUN 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="12 JUN 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="13 JUN 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="14 JUN 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="15 JUN 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="16 JUN 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="17 JUN 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="18 JUN 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="19 JUN 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="20 JUN 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="21 JUN 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="22 JUN 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="23 JUN 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="24 JUN 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="25 JUN 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="26 JUN 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="27 JUN 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="28 JUN 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="29 JUN 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="30 JUN 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-transparent"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">JUL</span><span class="w-full h-5 bg-[#0B6E79]/40" title="1 JUL 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="2 JUL 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="3 JUL 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="4 JUL 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="5 JUL 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="6 JUL 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="7 JUL 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="8 JUL 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="9 JUL 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="10 JUL 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="11 JUL 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="12 JUL 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="13 JUL 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="14 JUL 2026 · Sin datos suficientes"></span><span class="w-full h-5 border-2 border-secondary bg-surface" title="15 JUL 2026 · Parcial (Imputación)"></span><span class="w-full h-5 border-2 border-secondary bg-surface" title="16 JUL 2026 · Parcial (Imputación)"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="17 JUL 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="18 JUL 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="19 JUL 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="20 JUL 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="21 JUL 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="22 JUL 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="23 JUL 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="24 JUL 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="25 JUL 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="26 JUL 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="27 JUL 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="28 JUL 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="29 JUL 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="30 JUL 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="31 JUL 2026 · Evaluado: 2,7 mm/día"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">AGO</span><span class="w-full h-5 bg-[#0B6E79]/40" title="1 AGO 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="2 AGO 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="3 AGO 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="4 AGO 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="5 AGO 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="6 AGO 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="7 AGO 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="8 AGO 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="9 AGO 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="10 AGO 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="11 AGO 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="12 AGO 2026 · Evaluado: 3,3 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="13 AGO 2026 · Evaluado: 2,1 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="14 AGO 2026 · Evaluado: 2,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="15 AGO 2026 · Evaluado: 2,7 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/40" title="16 AGO 2026 · Evaluado: 3,0 mm/día"></span><span class="w-full h-5 border-2 border-secondary bg-surface" title="17 AGO 2026 · Parcial (Imputación)"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="18 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="19 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="20 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="21 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="22 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="23 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="24 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="25 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="26 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="27 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="28 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="29 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="30 AGO 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="31 AGO 2026 · Sin datos suficientes"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">SEP</span><span class="w-full h-5 border-2 border-secondary bg-surface" title="1 SEP 2026 · Parcial (Imputación)"></span><span class="w-full h-5 bg-[#00545D]" title="2 SEP 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="3 SEP 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="4 SEP 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="5 SEP 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="6 SEP 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="7 SEP 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="8 SEP 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="9 SEP 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="10 SEP 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="11 SEP 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="12 SEP 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="13 SEP 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="14 SEP 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="15 SEP 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="16 SEP 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="17 SEP 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="18 SEP 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="19 SEP 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="20 SEP 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="21 SEP 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="22 SEP 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="23 SEP 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="24 SEP 2026 · Sin datos suficientes"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="25 SEP 2026 · Sin datos suficientes"></span><span class="w-full h-5 bg-[#00545D]" title="26 SEP 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="27 SEP 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="28 SEP 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="29 SEP 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="30 SEP 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-transparent"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">OCT</span><span class="w-full h-5 bg-[#00545D]" title="1 OCT 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="2 OCT 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="3 OCT 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="4 OCT 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="5 OCT 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="6 OCT 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="7 OCT 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="8 OCT 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="9 OCT 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="10 OCT 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="11 OCT 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="12 OCT 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="13 OCT 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="14 OCT 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="15 OCT 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="16 OCT 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="17 OCT 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="18 OCT 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="19 OCT 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="20 OCT 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="21 OCT 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="22 OCT 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="23 OCT 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="24 OCT 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="25 OCT 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="26 OCT 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="27 OCT 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="28 OCT 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 border-2 border-secondary bg-surface" title="29 OCT 2026 · Parcial (Imputación)"></span><span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="30 OCT 2026 · Sin datos suficientes"></span><span class="w-full h-5 border-2 border-secondary bg-surface" title="31 OCT 2026 · Parcial (Imputación)"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">NOV</span><span class="w-full h-5 bg-[#00545D]" title="1 NOV 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="2 NOV 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="3 NOV 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="4 NOV 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="5 NOV 2026 · Evaluado: 5,6 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="6 NOV 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="7 NOV 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="8 NOV 2026 · Evaluado: 4,4 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="9 NOV 2026 · Evaluado: 4,8 mm/día"></span><span class="w-full h-5 bg-[#0B6E79]/75" title="10 NOV 2026 · Evaluado: 5,2 mm/día"></span><span class="w-full h-5 border-2 border-secondary bg-surface" title="11 NOV 2026 · Parcial (Imputación)"></span><span class="w-full h-5 bg-[#00545D]" title="12 NOV 2026 · Evaluado: 6,0 mm/día"></span><span class="w-full h-5 bg-[#00545D]" title="13 NOV 2026 · Evaluado: 6,4 mm/día"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="14 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="15 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="16 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="17 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="18 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="19 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="20 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="21 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="22 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="23 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="24 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="25 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="26 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="27 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="28 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="29 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="30 NOV 2026 · No transcurrido"></span><span class="w-full h-5 bg-transparent"></span></div><div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center"><span class="font-mono-table text-label-sm text-ink-secondary">DIC</span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="1 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="2 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="3 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="4 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="5 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="6 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="7 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="8 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="9 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="10 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="11 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="12 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="13 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="14 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="15 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="16 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="17 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="18 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="19 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="20 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="21 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="22 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="23 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="24 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="25 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="26 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="27 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="28 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="29 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="30 DIC 2026 · No transcurrido"></span><span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="31 DIC 2026 · No transcurrido"></span></div></div>
+</div>
+</div>
+<!-- Leyenda explícita al pie del Heatmap -->
+<div class="pt-space-sm border-t border-border-hairline flex flex-wrap items-center justify-between gap-y-space-sm text-body-sm">
+<div class="flex flex-wrap items-center gap-space-lg">
+<!-- Evaluado: Escala de intensidad Huasco (mm/día) -->
+<div class="flex items-center space-x-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-ink-secondary mr-1">Evaluado:</span>
+<div class="flex items-center space-x-1">
+<span class="w-4 h-4 rounded-none bg-[#0B6E79]/30" title="1,0 - 3,4 mm/día"></span>
+<span class="w-4 h-4 rounded-none bg-[#0B6E79]/65" title="3,5 - 5,9 mm/día"></span>
+<span class="w-4 h-4 rounded-none bg-[#00545D]" title="≥ 6,0 mm/día"></span>
+</div>
+<span class="font-mono-table text-label-sm text-ink-secondary ml-1">1,0 → &gt; 7,0 mm</span>
+</div>
+<!-- Parcial -->
+<div class="flex items-center space-x-space-xs">
+<span class="w-4 h-4 rounded-none border border-secondary bg-surface" title="Imputación secundaria"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Parcial</span>
+<span class="font-mono-table text-label-sm text-ink-secondary">(9 días)</span>
+</div>
+<!-- Sin datos suficientes (Achurado diagonal estricto) -->
+<div class="flex items-center space-x-space-xs">
+<div class="w-4 h-4 rounded-none border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);"></div>
+<span class="font-body-sm text-body-sm text-on-surface">Sin datos suficientes</span>
+<span class="font-mono-table text-label-sm text-ink-secondary">(42 días)</span>
+</div>
+<!-- Días futuros -->
+<div class="flex items-center space-x-space-xs">
+<span class="w-4 h-4 rounded-none bg-mist-bg border border-border-hairline"></span>
+<span class="font-body-sm text-body-sm text-ink-secondary">No transcurrido</span>
+</div>
+</div>
+<div class="flex items-center space-x-space-xs text-ink-secondary font-mono-table text-label-sm">
+<span class="material-symbols-outlined text-[15px]">straighten</span>
+<span>Red Huasco · Vallenar · DGA 03803001-2</span>
+</div>
+</div>
+</section>
+<!-- 4. Fila de Dos Columnas Técnicas: Brechas detectadas & Salud de Fuentes -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop">
+<!-- Columna Izquierda (7 de 12 cols, aprox 58% ancho): Tabla de Brechas Detectadas -->
+<section class="lg:col-span-7 bg-surface rounded border border-border-hairline p-space-lg flex flex-col justify-between">
+<div class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between border-b border-border-hairline pb-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Brechas detectadas en la serie</h2>
+<p class="font-body-sm text-body-sm text-ink-secondary">Eventos de pérdida o interrupción de telemetría durante el ciclo 2026.</p>
+</div>
+<span class="text-label-sm text-ink-secondary bg-mist-bg px-2 py-0.5 rounded"><span class="font-mono-table">5</span> incidentes registrados</span>
+</div>
+<!-- Tabla de Brechas -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-hairline text-ink-secondary font-label-caps text-label-caps uppercase">
+<th class="py-2.5 pr-2 font-normal">Período</th>
+<th class="py-2.5 px-2 font-normal text-right">Días</th>
+<th class="py-2.5 px-3 font-normal">Variable faltante</th>
+<th class="py-2.5 px-3 font-normal">Fuente</th>
+<th class="py-2.5 pl-2 font-normal">Diagnóstico / Motivo</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-hairline font-body-sm text-body-sm">
+<!-- Brecha 1 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-2 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                    14–19 mar 2026
+                  </td>
+<td class="py-3 px-2 font-mono-table text-mono-table text-right text-on-surface font-headline-sm">
+                    6
+                  </td>
+<td class="py-3 px-3 text-on-surface">
+<span class="font-headline-sm text-body-sm">Radiación Neta (<span class="italic">R<sub>n</sub></span>)</span>
+</td>
+<td class="py-3 px-3 text-ink-secondary font-body-sm">
+                    API meteorológica
+                  </td>
+<td class="py-3 pl-2">
+<div class="flex flex-col">
+<span class="text-on-surface">Interrupción servicio / timeout gateway</span>
+<span class="font-mono-table text-[11px] text-secondary">Afectación: Estimación nula</span>
+</div>
+</td>
+</tr>
+<!-- Brecha 2 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-2 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                    28 abr – 04 may 2026
+                  </td>
+<td class="py-3 px-2 font-mono-table text-mono-table text-right text-on-surface font-headline-sm">
+                    7
+                  </td>
+<td class="py-3 px-3 text-on-surface">
+<span class="font-headline-sm text-body-sm">Cota del embalse</span>
+</td>
+<td class="py-3 px-3 text-ink-secondary font-body-sm">
+                    Sensor DGA 03803001-2
+                  </td>
+<td class="py-3 pl-2">
+<div class="flex flex-col">
+<span class="text-on-surface">Mantenimiento preventivo caseta Huasco</span>
+<span class="font-mono-table text-[11px] text-ink-secondary">Desfase de curvas hipsométricas</span>
+</div>
+</td>
+</tr>
+<!-- Brecha 3 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-2 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                    12–16 jul 2026
+                  </td>
+<td class="py-3 px-2 font-mono-table text-mono-table text-right text-on-surface font-headline-sm">
+                    5
+                  </td>
+<td class="py-3 px-3 text-on-surface">
+<span class="font-headline-sm text-body-sm">Temperatura / Humedad</span>
+</td>
+<td class="py-3 px-3 text-ink-secondary font-body-sm">
+                    Agroclima Huasco
+                  </td>
+<td class="py-3 pl-2">
+<div class="flex flex-col">
+<span class="text-on-surface">Falla de transmisión GPRS estación</span>
+<span class="font-mono-table text-[11px] text-secondary">Imputación secundaria activa</span>
+</div>
+</td>
+</tr>
+<!-- Brecha 4 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-2 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                    18–31 ago 2026
+                  </td>
+<td class="py-3 px-2 font-mono-table text-mono-table text-right text-on-surface font-headline-sm">
+                    14
+                  </td>
+<td class="py-3 px-3 text-on-surface">
+<span class="font-headline-sm text-body-sm">Radiación Neta y Viento</span>
+</td>
+<td class="py-3 px-3 text-ink-secondary font-body-sm">
+                    Estación Vallenar DGA
+                  </td>
+<td class="py-3 pl-2">
+<div class="flex flex-col">
+<span class="text-on-surface">Calibración de piranómetro oficial</span>
+<span class="font-mono-table text-[11px] text-ink-secondary">Pausa de serie instrumental</span>
+</div>
+</td>
+</tr>
+<!-- Brecha 5 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-2 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                    30 oct 2026
+                  </td>
+<td class="py-3 px-2 font-mono-table text-mono-table text-right text-on-surface font-headline-sm">
+                    1
+                  </td>
+<td class="py-3 px-3 text-on-surface">
+<span class="font-headline-sm text-body-sm">Cota y Barómetro</span>
+</td>
+<td class="py-3 px-3 text-ink-secondary font-body-sm">
+                    Caseta Control S. Juana
+                  </td>
+<td class="py-3 pl-2">
+<div class="flex flex-col">
+<span class="text-on-surface">Corte de suministro eléctrico respaldo</span>
+<span class="font-mono-table text-[11px] text-secondary">Generador diésel en servicio</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-border-hairline flex items-center justify-between text-body-sm text-ink-secondary"><span>Total acumulado de eventos: <span class="font-mono-table">5</span> registros</span><span class="text-on-surface font-headline-sm">Total <span class="font-mono-table">42</span> días sin convergencia de cálculo primario</span></div>
+</section>
+<!-- Columna Derecha (5 de 12 cols, aprox 42% ancho): Estado y Salud de las Fuentes -->
+<section class="lg:col-span-5 bg-surface rounded border border-border-hairline p-space-lg flex flex-col justify-between space-y-space-md">
+<div class="flex flex-col space-y-space-md">
+<div class="flex items-center justify-between border-b border-border-hairline pb-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Estado y salud de las fuentes</h2>
+<p class="font-body-sm text-body-sm text-ink-secondary">Telemetría, cadencia e integridad de los sensores integrados.</p>
+</div>
+<span class="w-2 h-2 rounded-full bg-primary" title="Pipeline activo"></span>
+</div>
+<!-- Fuente 1: DGA Cota y Nivel -->
+<div class="p-space-sm bg-mist-bg/50 border border-border-hairline rounded flex flex-col space-y-2">
+<div class="flex items-start justify-between">
+<div>
+<h3 class="font-headline-sm text-body-md text-on-surface">DGA — Sensor de Nivel y Cota</h3>
+<span class="font-mono-table text-label-sm text-ink-secondary">Estación oficial DGA 03803001-2 · Santa Juana</span>
+</div>
+<span class="h-[20px] px-2 rounded-full border border-primary/40 bg-huasco-tint text-primary font-mono-table text-label-sm inline-flex items-center">
+                96,7 % Uptime
+              </span>
+</div>
+<!-- Tira de disponibilidad de 30 días (30 barras) -->
+<div class="flex flex-col space-y-1">
+<div class="flex justify-between items-center text-[10px] font-mono-table text-ink-secondary">
+<span>Disponibilidad últimos 30 días</span>
+<span>29/30 lecturas OK</span>
+</div>
+<div class="grid grid-cols-30 gap-0.5 h-3.5 w-full items-end" id="bars-dga"><div class="h-full bg-primary" title="Día 1: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 2: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 3: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 4: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 5: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 6: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 7: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 8: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 9: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 10: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 11: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 12: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 13: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 14: Cota telemétrica 100% OK"></div><div class="h-full border border-on-surface/30" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.35), rgba(19,35,43,0.35) 1px, transparent 1px, transparent 3px);" title="Día 15: Interrupción telemetría"></div><div class="h-full bg-primary" title="Día 16: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 17: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 18: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 19: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 20: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 21: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 22: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 23: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 24: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 25: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 26: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 27: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 28: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 29: Cota telemétrica 100% OK"></div><div class="h-full bg-primary" title="Día 30: Cota telemétrica 100% OK"></div></div>
+</div>
+<div class="flex items-center justify-between pt-1 text-label-sm font-mono-table text-ink-secondary">
+<span>Última lectura:</span>
+<span class="text-on-surface">14 nov 2026 · 06:05 CLT</span>
+</div>
+</div>
+<!-- Fuente 2: API Meteorológica y Radiación -->
+<div class="p-space-sm bg-mist-bg/50 border border-border-hairline rounded flex flex-col space-y-2">
+<div class="flex items-start justify-between">
+<div>
+<h3 class="font-headline-sm text-body-md text-on-surface">API Meteorológica y Radiación</h3>
+<span class="font-mono-table text-label-sm text-ink-secondary">Red Huasco + Vallenar DGA (Rn, Temp, HR, Viento)</span>
+</div>
+<span class="h-[20px] px-2 rounded-full border border-primary/40 bg-huasco-tint text-primary font-mono-table text-label-sm inline-flex items-center">
+                93,3 % Uptime
+              </span>
+</div>
+<!-- Tira de disponibilidad de 30 días -->
+<div class="flex flex-col space-y-1">
+<div class="flex justify-between items-center text-[10px] font-mono-table text-ink-secondary">
+<span>Disponibilidad últimos 30 días</span>
+<span>28/30 lecturas OK</span>
+</div>
+<div class="grid grid-cols-30 gap-0.5 h-3.5 w-full items-end" id="bars-meteo"><div class="h-full bg-primary" title="Día 1: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 2: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 3: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 4: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 5: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 6: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 7: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 8: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 9: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 10: 12 variables recibidas"></div><div class="h-full border border-secondary bg-surface" title="Día 11: Imputación secundaria"></div><div class="h-full bg-primary" title="Día 12: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 13: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 14: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 15: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 16: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 17: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 18: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 19: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 20: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 21: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 22: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 23: 12 variables recibidas"></div><div class="h-full border border-on-surface/30" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.35), rgba(19,35,43,0.35) 1px, transparent 1px, transparent 3px);" title="Día 24: Timeout radiómetro"></div><div class="h-full bg-primary" title="Día 25: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 26: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 27: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 28: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 29: 12 variables recibidas"></div><div class="h-full bg-primary" title="Día 30: 12 variables recibidas"></div></div>
+</div>
+<div class="flex items-center justify-between pt-1 text-label-sm font-mono-table text-ink-secondary">
+<span>Última lectura:</span>
+<span class="text-on-surface">14 nov 2026 · 06:00 CLT</span>
+</div>
+</div>
+<!-- Fuente 3: Copernicus Sentinel-2 -->
+<div class="p-space-sm bg-mist-bg/50 border border-border-hairline rounded flex flex-col space-y-2"><span class="text-body-sm text-ink-secondary">Mostrando últimas <span class="font-mono-table">6</span> tareas</span><button class="h-7 px-2 border border-border-hairline rounded text-body-sm text-on-surface hover:bg-mist-bg transition-colors" type="button">Filtrar alertas</button></div>
+</div>
+<div class="pt-space-xs border-t border-border-hairline flex flex-col sm:flex-row items-center justify-between gap-space-sm text-body-sm text-ink-secondary"><div>Mostrando corrida <span class="font-mono-table">1 a 6 de 1.458</span> registradas en 2026</div><div class="flex items-center space-x-1"><button class="h-7 px-2 border border-border-hairline rounded hover:bg-mist-bg disabled:opacity-40 text-body-sm" disabled="" type="button">Anterior</button><span class="px-2 text-on-surface text-body-sm">Página <span class="font-mono-table">1 de 243</span></span><button class="h-7 px-2 border border-border-hairline rounded hover:bg-mist-bg text-on-surface text-body-sm" type="button">Siguiente</button></div></div>
+</section>
+</div>
+<!-- 5. Sección Inferior: Historial de Ejecuciones Programadas (Scheduled Jobs) -->
+<section class="bg-surface rounded border border-border-hairline p-space-lg flex flex-col space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-xs border-b border-border-hairline pb-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Historial de ejecuciones programadas</h2>
+<p class="font-body-sm text-body-sm text-ink-secondary">Auditoría cronológica del pipeline Priestley-Taylor v1.2 y recolectores de datos telemétricos.</p>
+</div>
+<div class="flex items-center space-x-space-xs"><span class="text-body-sm text-ink-secondary">Mostrando últimas <span class="font-mono-table">6</span> tareas</span><button class="h-7 px-2 border border-border-hairline rounded text-body-sm text-on-surface hover:bg-mist-bg transition-colors" type="button">Filtrar alertas</button></div>
+</div>
+<!-- Tabla de Jobs -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-hairline text-ink-secondary font-label-caps text-label-caps uppercase">
+<th class="py-2.5 pr-3 font-normal">Fecha y hora</th>
+<th class="py-2.5 px-3 font-normal">Tarea programada (Job ID)</th>
+<th class="py-2.5 px-3 font-normal text-right">Duración</th>
+<th class="py-2.5 px-3 font-normal">Registros procesados</th>
+<th class="py-2.5 pl-3 font-normal text-right">Resultado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-hairline font-body-sm text-body-sm">
+<!-- Job 1 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-3 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                14 nov 2026 · 06:10
+              </td>
+<td class="py-3 px-3 text-on-surface font-headline-sm">
+                Cálculo evaporación diaria (PT v1.2)
+                <span class="font-mono-table text-label-sm text-ink-secondary block font-normal">job-evap-daily-calc</span>
+</td>
+<td class="py-3 px-3 font-mono-table text-mono-table text-right text-ink-secondary whitespace-nowrap">
+                1,4 s
+              </td>
+<td class="py-3 px-3 text-on-surface font-mono-table text-mono-table">
+                1 registro diario (cota 640,25 m)
+              </td>
+<td class="py-3 pl-3 text-right">
+<span class="h-[22px] px-2.5 rounded-full border border-border-hairline text-on-surface font-mono-table text-label-sm inline-flex items-center bg-mist-bg">
+                  OK
+                </span>
+</td>
+</tr>
+<!-- Job 2 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-3 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                14 nov 2026 · 06:05
+              </td>
+<td class="py-3 px-3 text-on-surface font-headline-sm">
+                Ingesta cota hidrostática DGA
+                <span class="font-mono-table text-label-sm text-ink-secondary block font-normal">job-dga-level-poll</span>
+</td>
+<td class="py-3 px-3 font-mono-table text-mono-table text-right text-ink-secondary whitespace-nowrap">
+                0,8 s
+              </td>
+<td class="py-3 px-3 text-on-surface font-mono-table text-mono-table">
+                1 telemetría validada
+              </td>
+<td class="py-3 pl-3 text-right">
+<span class="h-[22px] px-2.5 rounded-full border border-border-hairline text-on-surface font-mono-table text-label-sm inline-flex items-center bg-mist-bg">
+                  OK
+                </span>
+</td>
+</tr>
+<!-- Job 3 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-3 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                14 nov 2026 · 06:00
+              </td>
+<td class="py-3 px-3 text-on-surface font-headline-sm">
+                Ingesta meteorológica multi-estación
+                <span class="font-mono-table text-label-sm text-ink-secondary block font-normal">job-meteo-batch-fetch</span>
+</td>
+<td class="py-3 px-3 font-mono-table text-mono-table text-right text-ink-secondary whitespace-nowrap">
+                4,2 s
+              </td>
+<td class="py-3 px-3 text-on-surface font-mono-table text-mono-table">
+                12/12 variables recibidas
+              </td>
+<td class="py-3 pl-3 text-right">
+<span class="h-[22px] px-2.5 rounded-full border border-border-hairline text-on-surface font-mono-table text-label-sm inline-flex items-center bg-mist-bg">
+                  OK
+                </span>
+</td>
+</tr>
+<!-- Job 4 -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-3 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                13 nov 2026 · 06:10
+              </td>
+<td class="py-3 px-3 text-on-surface font-headline-sm">
+                Cálculo evaporación diaria (PT v1.2)
+                <span class="font-mono-table text-label-sm text-ink-secondary block font-normal">job-evap-daily-calc</span>
+</td>
+<td class="py-3 px-3 font-mono-table text-mono-table text-right text-ink-secondary whitespace-nowrap">
+                1,6 s
+              </td>
+<td class="py-3 px-3 text-on-surface font-mono-table text-mono-table">
+                1 registro diario (cota 640,25 m)
+              </td>
+<td class="py-3 pl-3 text-right">
+<span class="h-[22px] px-2.5 rounded-full border border-border-hairline text-on-surface font-mono-table text-label-sm inline-flex items-center bg-mist-bg">
+                  OK
+                </span>
+</td>
+</tr>
+<!-- Job 5: Con advertencia (Borde Cobre, sin rojos) -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-3 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                12 nov 2026 · 18:00
+              </td>
+<td class="py-3 px-3 text-on-surface font-headline-sm">
+                Sincronización metadatos satelitales
+                <span class="font-mono-table text-label-sm text-ink-secondary block font-normal">job-esa-s2-orbit-sync</span>
+</td>
+<td class="py-3 px-3 font-mono-table text-mono-table text-right text-ink-secondary whitespace-nowrap">
+                12,1 s
+              </td>
+<td class="py-3 px-3 text-on-surface font-mono-table text-mono-table">
+                Paso orbital descartado (nubosidad 74 %)
+              </td>
+<td class="py-3 pl-3 text-right">
+<span class="h-[22px] px-2 rounded-full border border-secondary text-secondary font-mono-table text-label-sm inline-flex items-center">
+                  Con advertencias
+                </span>
+</td>
+</tr>
+<!-- Job 6: Falló (Cobre Sólido sin tonos rojos estridentes) -->
+<tr class="hover:bg-mist-bg/60 transition-colors">
+<td class="py-3 pr-3 font-mono-table text-mono-table text-on-surface whitespace-nowrap">
+                30 oct 2026 · 06:00
+              </td>
+<td class="py-3 px-3 text-on-surface font-headline-sm">
+                Ingesta meteorológica multi-estación
+                <span class="font-mono-table text-label-sm text-ink-secondary block font-normal">job-meteo-batch-fetch</span>
+</td>
+<td class="py-3 px-3 font-mono-table text-mono-table text-right text-secondary whitespace-nowrap">
+                30,0 s (timeout)
+              </td>
+<td class="py-3 px-3 text-secondary font-mono-table text-mono-table">
+                0/12 variables (timeout gateway)
+              </td>
+<td class="py-3 pl-3 text-right">
+<span class="h-[22px] px-2.5 rounded bg-secondary text-on-secondary font-mono-table text-label-sm inline-flex items-center font-medium">
+                  Falló
+                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Paginador sobrio y metadatos -->
+<div class="pt-space-xs border-t border-border-hairline flex flex-col sm:flex-row items-center justify-between gap-space-sm text-body-sm text-ink-secondary"><div>Mostrando corrida <span class="font-mono-table">1 a 6 de 1.458</span> registradas en 2026</div><div class="flex items-center space-x-1"><button class="h-7 px-2 border border-border-hairline rounded hover:bg-mist-bg disabled:opacity-40 text-body-sm" disabled="" type="button">Anterior</button><span class="px-2 text-on-surface text-body-sm">Página <span class="font-mono-table">1 de 243</span></span><button class="h-7 px-2 border border-border-hairline rounded hover:bg-mist-bg text-on-surface text-body-sm" type="button">Siguiente</button></div></div>
+</section>
+</div>
+<!-- Interactive Matrix Generator and Micro-Bar Initializer -->
+<script>
+    (function initDataQualityDashboard() {
+      // 1. Build Annual Matrix 2026 (365 days / 12 months)
+      const matrixContainer = document.getElementById('annual-matrix');
+      if (!matrixContainer) return;
+
+      const months = [
+        { name: 'ENE', days: 31, offsetStart: 1 },
+        { name: 'FEB', days: 28, offsetStart: 32 },
+        { name: 'MAR', days: 31, offsetStart: 60 },
+        { name: 'ABR', days: 30, offsetStart: 91 },
+        { name: 'MAY', days: 31, offsetStart: 121 },
+        { name: 'JUN', days: 30, offsetStart: 152 },
+        { name: 'JUL', days: 31, offsetStart: 182 },
+        { name: 'AGO', days: 31, offsetStart: 213 },
+        { name: 'SEP', days: 30, offsetStart: 244 },
+        { name: 'OCT', days: 31, offsetStart: 274 },
+        { name: 'NOV', days: 30, offsetStart: 305 },
+        { name: 'DIC', days: 31, offsetStart: 335 }
+      ];
+
+      // Definitively tracked missing and partial periods
+      // Missing days (42 days total):
+      // - 14-19 Mar (6 days)
+      // - 28 Abr - 04 May (7 days: 28,29,30 Abr + 1,2,3,4 May)
+      // - 12-14 Jul (3 days without data, 15-16 partial)
+      // - 18-31 Ago (14 days)
+      // - 30 Oct (1 day)
+      // - Additional isolated historical gaps matching the exact 42 figure:
+      //   05-08 Ene (4 days), 10-12 Feb (3 days), 22-25 Sep (4 days)
+      const missingDays = new Set([
+        // Ene (5,6,7,8)
+        5, 6, 7, 8,
+        // Feb (10,11,12)
+        32 + 9, 32 + 10, 32 + 11,
+        // Mar (14-19: days 73 to 78)
+        73, 74, 75, 76, 77, 78,
+        // Abr 28 to May 04 (Abr: days 118,119,120; May: 121,122,123,124)
+        118, 119, 120, 121, 122, 123, 124,
+        // Jul 12-14 (193, 194, 195)
+        193, 194, 195,
+        // Ago 18-31 (days 230 to 243 = 14 days)
+        230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243,
+        // Sep 22-25 (days 265, 266, 267, 268 = 4 days)
+        265, 266, 267, 268,
+        // Oct 30 (day 303 = 1 day)
+        303
+      ]);
+
+      // Partial days (9 days total):
+      // - 15, 16 Jul (days 196, 197)
+      // - 17 Ago (day 229)
+      // - 01 Sep (day 244)
+      // - 29 Oct, 31 Oct (days 302, 304)
+      // - 04, 05 Mar (days 63, 64)
+      // - 11 Nov (day 315)
+      const partialDays = new Set([63, 64, 196, 197, 229, 244, 302, 304, 315]);
+
+      // Nov 13, 2026 is day 317 (eval window boundary: 291 days from Jan 1 to Nov 13 inclusive)
+      // Wait: 291 days = day 1 to day 291? Jan=31, Feb=28, Mar=31, Abr=30, May=31, Jun=30, Jul=31, Ago=31, Sep=30, Oct=31 (total 304) + Nov 13 = 317 total elapsed. The text specifies Nov 13 as 291 days evaluated window or series bounds. Let's strictly mark day > Nov 13 as future.
+      const currentYearDayLimit = 304 + 13; // 13 Nov 2026
+
+      let htmlRows = '';
+
+      months.forEach((m, mIdx) => {
+        let rowHtml = `<div class="grid grid-cols-[80px_repeat(31,minmax(0,1fr))] gap-1 items-center">`;
+        rowHtml += `<span class="font-mono-table text-label-sm text-ink-secondary">${m.name}</span>`;
+
+        for (let d = 1; d <= 31; d++) {
+          if (d > m.days) {
+            // Day does not exist in this month (e.g. Feb 29-31, Apr 31)
+            rowHtml += `<span class="w-full h-5 bg-transparent"></span>`;
+            continue;
+          }
+
+          const dayOfYear = m.offsetStart + (d - 1);
+
+          if (dayOfYear > currentYearDayLimit) {
+            // Future day
+            rowHtml += `<span class="w-full h-5 bg-mist-bg/80 border border-border-hairline" title="${d} ${m.name} 2026 · No transcurrido"></span>`;
+          } else if (missingDays.has(dayOfYear)) {
+            // Missing data (Strict diagonal hatch)
+            rowHtml += `<span class="w-full h-5 border border-on-surface/20" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.3), rgba(19,35,43,0.3) 1.5px, transparent 1.5px, transparent 4px);" title="${d} ${m.name} 2026 · Sin datos suficientes"></span>`;
+          } else if (partialDays.has(dayOfYear)) {
+            // Partial data (Copper border)
+            rowHtml += `<span class="w-full h-5 border-2 border-secondary bg-surface" title="${d} ${m.name} 2026 · Parcial (Imputación)"></span>`;
+          } else {
+            // Evaluated day in Huasco tint scale according to seasonal evaporation rate
+            // Summer (Ene, Feb, Dic) higher (5.5 - 8.2 mm)
+            // Winter (Jun, Jul) lower (1.8 - 3.2 mm)
+            let evap = 3.5;
+            if (mIdx <= 1 || mIdx === 11) {
+              evap = 6.2 + ((dayOfYear % 7) * 0.3);
+            } else if (mIdx >= 4 && mIdx <= 7) {
+              evap = 2.1 + ((dayOfYear % 5) * 0.3);
+            } else {
+              evap = 4.4 + ((dayOfYear % 6) * 0.4);
+            }
+
+            let bgClass = 'bg-[#0B6E79]/40';
+            if (evap >= 6.0) {
+              bgClass = 'bg-[#00545D]';
+            } else if (evap >= 3.5) {
+              bgClass = 'bg-[#0B6E79]/75';
+            }
+
+            const evapStr = evap.toFixed(1).replace('.', ',');
+            rowHtml += `<span class="w-full h-5 ${bgClass}" title="${d} ${m.name} 2026 · Evaluado: ${evapStr} mm/día"></span>`;
+          }
+        }
+
+        rowHtml += `</div>`;
+        htmlRows += rowHtml;
+      });
+
+      matrixContainer.innerHTML = htmlRows;
+
+      // 2. Render 30 Availability Micro Bars for DGA & Meteo
+      const dgaContainer = document.getElementById('bars-dga');
+      const meteoContainer = document.getElementById('bars-meteo');
+
+      // 30 days pattern for DGA: Day 15 had maintenance (achurado)
+      if (dgaContainer) {
+        let dgaBars = '';
+        for (let i = 1; i <= 30; i++) {
+          if (i === 15) {
+            dgaBars += `<div class="h-full border border-on-surface/30" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.35), rgba(19,35,43,0.35) 1px, transparent 1px, transparent 3px);" title="Día ${i}: Interrupción telemetría"></div>`;
+          } else {
+            dgaBars += `<div class="h-full bg-primary" title="Día ${i}: Cota telemétrica 100% OK"></div>`;
+          }
+        }
+        dgaContainer.innerHTML = dgaBars;
+      }
+
+      // 30 days pattern for Meteo: Day 11 was partial (cobre), Day 24 timeout (achurado)
+      if (meteoContainer) {
+        let meteoBars = '';
+        for (let i = 1; i <= 30; i++) {
+          if (i === 24) {
+            meteoBars += `<div class="h-full border border-on-surface/30" style="background-image: repeating-linear-gradient(45deg, rgba(19,35,43,0.35), rgba(19,35,43,0.35) 1px, transparent 1px, transparent 3px);" title="Día ${i}: Timeout radiómetro"></div>`;
+          } else if (i === 11) {
+            meteoBars += `<div class="h-full border border-secondary bg-surface" title="Día ${i}: Imputación secundaria"></div>`;
+          } else {
+            meteoBars += `<div class="h-full bg-primary" title="Día ${i}: 12 variables recibidas"></div>`;
+          }
+        }
+        meteoContainer.innerHTML = meteoBars;
+      }
+
+    })();
+  </script>
+</div></main><footer class="fixed bottom-0 left-0 w-full h-8 bg-mist-bg border-t border-border-hairline z-40 flex items-center justify-center px-margin-desktop"><div class="max-w-[1440px] w-full flex items-center justify-between text-ink-secondary font-body-sm text-body-sm"><div class="flex items-center space-x-space-xs"><span class="material-symbols-outlined text-[14px] text-tertiary">info</span><p class="truncate">Estimaciones experimentales, no oficiales. No aptas por sí solas para la operación del embalse.</p></div><div class="font-mono-table text-label-sm uppercase tracking-wider text-ink-secondary hidden sm:block">JVRH · DGA Red R3</div></div></footer>
+
+
+
+
+
+
+
+
+
+</body></html>

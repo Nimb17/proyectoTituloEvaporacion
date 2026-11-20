@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "mist-bg": "#F2F5F4", "surface-bright": "#f4faff", "surface-container-low": "#e8f6ff", "on-primary-fixed-variant": "#004f57", "surface-container-lowest": "#ffffff", "inverse-on-surface": "#e2f3fe", "surface-dim": "#cbdde7", "tertiary": "#71400d", "border-hairline": "rgba(19, 35, 43, 0.12)", "on-primary": "#ffffff", "surface-tint": "#006973", "surface-container": "#dff0fc", "on-tertiary": "#ffffff", "on-secondary-container": "#6f3900", "on-error-container": "#93000a", "on-tertiary-container": "#ffdabe", "on-tertiary-fixed": "#2e1500", "secondary-container": "#fda052", "primary-fixed-dim": "#84d3df", "on-surface-variant": "#3f484a", "secondary-fixed-dim": "#ffb77f", "ink-secondary": "rgba(19, 35, 43, 0.65)", "on-primary-fixed": "#001f24", "on-primary-container": "#9fedfa", "on-secondary-fixed-variant": "#6f3800", "primary": "#00545d", "outline": "#6f797b", "primary-container": "#0b6e79", "surface-variant": "#d4e5f0", "huasco-tint": "rgba(11, 110, 121, 0.08)", "surface": "#FFFFFF", "on-secondary": "#ffffff", "secondary": "#924c00", "tertiary-fixed": "ffdcc2", "on-background": "#0d1d25", "error-container": "#ffdad6", "error": "#ba1a1a", "on-secondary-fixed": "#2f1500", "tertiary-container": "#8d5724", "background": "#f4faff", "primary-fixed": "#a0effc", "surface-container-high": "#d9ebf6", "outline-variant": "#bec8ca", "on-error": "#ffffff", "inverse-surface": "#23323b", "ink-hatch": "rgba(19, 35, 43, 0.25)", "on-tertiary-fixed-variant": "#6b3b08", "on-surface": "#0d1d25", "surface-container-highest": "#d4e5f0", "tertiary-fixed-dim": "#feb87c", "secondary-fixed": "#ffdcc4", "inverse-primary": "#84d3df" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.75rem", "gutter-desktop": "1.5rem", "space-lg": "1.5rem", "gutter": "1rem", "margin-desktop": "2.5rem", "space-xs": "0.5rem", "space-xl": "2rem", "space-xxl": "2.5rem", "margin": "1rem", "space-xxs": "0.25rem", "space-md": "1rem" }, "fontFamily": { "headline-lg": ["Public Sans"], "label-sm": ["Public Sans"], "body-sm": ["Public Sans"], "headline-lg-mobile": ["Public Sans"], "mono-metric": ["IBM Plex Mono"], "headline-xl": ["IBM Plex Mono"], "mono-table": ["IBM Plex Mono"], "headline-sm": ["Public Sans"], "headline-md": ["Public Sans"], "label-caps": ["Public Sans"], "body-lg": ["Public Sans"], "body-md": ["Public Sans"], "mono-body": ["IBM Plex Mono"] }, "fontSize": { "headline-lg": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "mono-metric": ["24px", { "lineHeight": "32px", "fontWeight": "500" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "500" }], "mono-table": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "body-md": ["15px", { "lineHeight": "22.5px", "fontWeight": "400" }], "mono-body": ["13px", { "lineHeight": "18px", "fontWeight": "400" }] } } } };</script></head><body class="bg-mist-bg font-body-md text-on-surface min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary"><header class="bg-surface border-b border-ink/10 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-6">
+    <!-- Brand -->
+    <div class="flex flex-col justify-center shrink-0">
+      <span class="font-semibold text-base text-ink tracking-tight leading-tight">Santa Juana · Evaporación</span>
+      <span class="font-mono text-xs text-ink/65 leading-tight">Embalse R3-07 · Cuenca del río Huasco</span>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center space-x-1 h-full">
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-huasco text-huasco font-medium text-sm transition-colors">Panel</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Histórico</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Calidad de datos</a>
+      <a href="#" class="inline-flex items-center px-4 h-full border-b-2 border-transparent text-ink/65 hover:text-ink font-medium text-sm transition-colors">Satélite</a>
+    </nav>
+
+    <!-- Meta / User -->
+    <div class="flex items-center space-x-4 shrink-0">
+      <div class="flex items-center space-x-2 text-xs font-mono text-ink/65">
+        <span class="inline-block w-2 h-2 rounded-full bg-huasco"></span>
+        <span>Actualizado 14 nov 2026 · 06:12</span>
+      </div>
+      <div class="flex items-center space-x-2 border-l border-ink/10 pl-4">
+        <div class="w-8 h-8 rounded-full bg-surface-container-high border border-ink/10 flex items-center justify-center text-xs font-headline-sm text-ink font-semibold">HM</div>
+      </div>
+    </div>
+  </div>
+</header><main class="w-full pb-8 flex-1 bg-mist-bg"><div class="max-w-[1440px] mx-auto px-margin-desktop py-space-lg"><div class="flex flex-col w-full space-y-space-lg text-on-surface">
+<!-- 1. Page Header -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b border-border-hairline pb-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Embalse Santa Juana</h1>
+<p class="font-body-md text-body-md text-ink-secondary mt-space-xxs">Estimación del 13 de noviembre de 2026</p>
+</div>
+<div class="flex items-center space-x-space-sm">
+<!-- Technical Date Picker Button -->
+<div class="inline-flex items-center justify-between h-9 px-space-sm bg-surface border border-border-hairline rounded text-body-sm font-mono-table text-on-surface cursor-pointer hover:bg-mist-bg transition-colors select-none">
+<span class="material-symbols-outlined text-[16px] mr-space-xs text-ink-secondary">calendar_today</span>
+<span class="font-medium mr-space-sm">13 nov 2026</span>
+<span class="material-symbols-outlined text-[16px] text-ink-secondary">keyboard_arrow_down</span>
+</div>
+<!-- Export Action -->
+<button class="inline-flex items-center h-9 px-space-sm bg-surface border border-border-hairline rounded text-body-sm font-headline-sm text-on-surface hover:bg-mist-bg transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] mr-space-xs text-ink-secondary">download</span>
+        Exportar CSV
+      </button>
+</div>
+</section>
+<!-- 2. Row of 4 Metric Tiles -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface p-space-lg rounded-[6px] border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-ink-secondary tracking-wider">EVAPORACIÓN</span>
+<span class="h-[22px] px-2 rounded-full inline-flex items-center bg-huasco-tint text-primary border border-primary/30 font-mono-table text-label-sm font-medium">Evaluado</span>
+</div>
+<div class="mt-space-md flex items-baseline">
+<span class="font-headline-xl text-headline-xl text-on-surface">6,8</span>
+<span class="font-mono-metric text-body-lg text-ink-secondary ml-space-xs">mm/día</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-ink-secondary mt-space-md pt-space-xs border-t border-border-hairline">
+        Fuente: DGA + API meteorológica · Modelo PT v1.2
+      </p>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface p-space-lg rounded-[6px] border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-ink-secondary tracking-wider">PÉRDIDA VOLUMÉTRICA</span>
+<span class="h-[22px] px-2 rounded-full inline-flex items-center bg-huasco-tint text-primary border border-primary/30 font-mono-table text-label-sm font-medium">Evaluado</span>
+</div>
+<div class="mt-space-md flex items-baseline">
+<span class="font-headline-xl text-headline-xl text-on-surface">21.216</span>
+<span class="font-mono-metric text-body-lg text-ink-secondary ml-space-xs">m³/día</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-ink-secondary mt-space-md pt-space-xs border-t border-border-hairline">
+        A(H) = 3,12 km² · Cálculo diario integrado
+      </p>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface p-space-lg rounded-[6px] border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-ink-secondary tracking-wider">COTA DEL EMBALSE</span>
+<span class="font-mono-table text-label-sm text-ink-secondary">Fuente: DGA</span>
+</div>
+<div class="mt-space-md flex items-baseline">
+<span class="font-headline-xl text-headline-xl text-on-surface">640,25</span>
+<span class="font-mono-metric text-body-lg text-ink-secondary ml-space-xs">m s.n.m.</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-ink-secondary mt-space-md pt-space-xs border-t border-border-hairline">
+        Estación DGA 03803001-2 · Lectura 06:05
+      </p>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface p-space-lg rounded-[6px] border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-ink-secondary tracking-wider">SUPERFICIE DEL ESPEJO</span>
+<span class="font-mono-table text-label-sm text-ink-secondary">Curva A(H)</span>
+</div>
+<div class="mt-space-md flex items-baseline">
+<span class="font-headline-xl text-headline-xl text-on-surface">3,12</span>
+<span class="font-mono-metric text-body-lg text-ink-secondary ml-space-xs">km²</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-ink-secondary mt-space-md pt-space-xs border-t border-border-hairline">
+        Polinomio oficial DGA-JVRH rev. 2021
+      </p>
+</div>
+</section>
+<!-- 3. Signature Element: Franja de Cobertura -->
+<section class="bg-surface p-space-md rounded-[6px] border border-border-hairline">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center space-x-space-xs">
+<span class="material-symbols-outlined text-[16px] text-ink-secondary">timeline</span>
+<span class="font-label-caps text-label-caps text-ink-secondary tracking-wider">ÚLTIMOS 90 DÍAS</span>
+</div>
+<span class="font-mono-table text-mono-table text-on-surface font-medium">78 de 90 días evaluados · 86,7 %</span>
+</div>
+<!-- 90 Days Raster Strip -->
+<div class="relative w-full overflow-x-auto pb-space-xxs">
+<div class="min-w-[760px] h-10 flex items-end gap-[2px] bg-mist-bg p-1 rounded border border-border-hairline" id="coverage-strip">
+<!-- Bars generated sequentially via clean inline SVG / CSS hatches -->
+<!-- Group 1: 24 Evaluated Days -->
+<div class="flex-1 bg-primary h-[60%] rounded-t-[1px] hover:opacity-80 transition-opacity" title="16 ago 2026: 5,4 mm/día · Evaluado"></div>
+<div class="flex-1 bg-primary h-[65%] rounded-t-[1px] hover:opacity-80 transition-opacity" title="17 ago 2026: 5,6 mm/día · Evaluado"></div>
+<div class="flex-1 bg-primary h-[55%] rounded-t-[1px] hover:opacity-80 transition-opacity" title="18 ago 2026: 5,1 mm/día · Evaluado"></div>
+<div class="flex-1 bg-primary h-[70%] rounded-t-[1px] hover:opacity-80 transition-opacity" title="19 ago 2026: 5,9 mm/día · Evaluado"></div>
+<div class="flex-1 bg-primary h-[72%] rounded-t-[1px] hover:opacity-80 transition-opacity" title="20 ago 2026: 6,0 mm/día · Evaluado"></div>
+<!-- 2 Missing Hatch -->
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="21 ago 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="22 ago 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<!-- 15 Evaluated -->
+<div class="flex-1 bg-primary h-[68%] rounded-t-[1px]" title="23 ago 2026: 5,8 mm/día"></div>
+<div class="flex-1 bg-primary h-[62%] rounded-t-[1px]" title="24 ago 2026: 5,4 mm/día"></div>
+<div class="flex-1 bg-primary h-[75%] rounded-t-[1px]" title="25 ago 2026: 6,2 mm/día"></div>
+<div class="flex-1 bg-primary h-[78%] rounded-t-[1px]" title="26 ago 2026: 6,4 mm/día"></div>
+<div class="flex-1 bg-primary h-[82%] rounded-t-[1px]" title="27 ago 2026: 6,7 mm/día"></div>
+<div class="flex-1 bg-primary h-[80%] rounded-t-[1px]" title="28 ago 2026: 6,5 mm/día"></div>
+<div class="flex-1 bg-primary h-[74%] rounded-t-[1px]" title="29 ago 2026: 6,1 mm/día"></div>
+<div class="flex-1 bg-primary h-[70%] rounded-t-[1px]" title="30 ago 2026: 5,9 mm/día"></div>
+<div class="flex-1 bg-primary h-[75%] rounded-t-[1px]" title="31 ago 2026: 6,3 mm/día"></div>
+<div class="flex-1 bg-primary h-[77%] rounded-t-[1px]" title="01 sep 2026: 6,4 mm/día"></div>
+<div class="flex-1 bg-primary h-[65%] rounded-t-[1px]" title="02 sep 2026: 5,5 mm/día"></div>
+<div class="flex-1 bg-primary h-[60%] rounded-t-[1px]" title="03 sep 2026: 5,2 mm/día"></div>
+<div class="flex-1 bg-primary h-[62%] rounded-t-[1px]" title="04 sep 2026: 5,3 mm/día"></div>
+<div class="flex-1 bg-primary h-[70%] rounded-t-[1px]" title="05 sep 2026: 5,9 mm/día"></div>
+<div class="flex-1 bg-primary h-[72%] rounded-t-[1px]" title="06 sep 2026: 6,0 mm/día"></div>
+<!-- 1 Partial (Copper) -->
+<div class="flex-1 h-[68%] border border-[#C8752A] bg-[#C8752A]/20 rounded-t-[1px]" title="07 sep 2026: 5,8 mm/día · Parcial (10/12 sensores)"></div>
+<!-- 10 Evaluated -->
+<div class="flex-1 bg-primary h-[75%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[78%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[82%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[88%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[84%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[79%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[76%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[80%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[83%] rounded-t-[1px]"></div>
+<!-- 4 Missing Hatch -->
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="18 sep 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="19 sep 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="20 sep 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="21 sep 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<!-- 15 Evaluated -->
+<div class="flex-1 bg-primary h-[72%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[70%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[75%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[80%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[77%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[82%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[80%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[78%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[75%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[72%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[76%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[81%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[84%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[82%] rounded-t-[1px]"></div>
+<!-- 1 Partial (Copper) -->
+<div class="flex-1 h-[74%] border border-[#C8752A] bg-[#C8752A]/20 rounded-t-[1px]" title="07 oct 2026: Parcial"></div>
+<!-- 12 Evaluated -->
+<div class="flex-1 bg-primary h-[79%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[83%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[86%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[84%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[80%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[78%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[82%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[88%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[90%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[86%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[84%] rounded-t-[1px]"></div>
+<!-- 3 Missing Hatch -->
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="20 oct 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="21 oct 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<div class="flex-1 h-full border border-border-hairline relative overflow-hidden" title="22 oct 2026: Sin datos suficientes">
+<div class="absolute inset-0 [background:repeating-linear-gradient(45deg,rgba(19,35,43,0.25),rgba(19,35,43,0.25)_2px,transparent_2px,transparent_6px)]"></div>
+</div>
+<!-- 15 Evaluated leading to Nov 13 -->
+<div class="flex-1 bg-primary h-[80%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[82%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[88%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[90%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[92%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[89%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[87%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[94%] rounded-t-[1px]" title="02 nov 2026: 8,1 mm/día (Máx)"></div>
+<div class="flex-1 bg-primary h-[90%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[86%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[88%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-[1px]"></div>
+<!-- 1 Partial -->
+<div class="flex-1 h-[78%] border border-[#C8752A] bg-[#C8752A]/20 rounded-t-[1px]" title="08 nov 2026: Parcial"></div>
+<!-- Remaining evaluated to 13 nov -->
+<div class="flex-1 bg-primary h-[82%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[80%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[84%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[86%] rounded-t-[1px]"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-[1px]" title="13 nov 2026: 6,8 mm/día"></div>
+</div>
+</div>
+<!-- Timeline Legend -->
+<div class="mt-space-xs flex items-center justify-between font-mono-table text-label-sm text-ink-secondary pt-space-xs border-t border-border-hairline">
+<span>16 ago 2026</span>
+<div class="flex items-center space-x-space-md">
+<span class="inline-flex items-center"><span class="w-2.5 h-2.5 bg-primary rounded-[1px] mr-1"></span>Evaluado</span>
+<span class="inline-flex items-center"><span class="w-2.5 h-2.5 border border-[#C8752A] bg-[#C8752A]/30 rounded-[1px] mr-1"></span>Parcial (cobre)</span>
+<span class="inline-flex items-center"><span class="w-2.5 h-2.5 border border-border-hairline relative overflow-hidden rounded-[1px] mr-1"><span class="absolute inset-0 [background:repeating-linear-gradient(45deg,#13232B,#13232B_1px,transparent_1px,transparent_3px)] opacity-40"></span></span>Sin datos suficientes</span>
+</div>
+<span>13 nov 2026</span>
+</div>
+</section>
+<!-- 4. Two-column Row (Chart + Sentinel-2 Card) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Left Column (8 / 12) - Daily Evaporation Chart -->
+<div class="lg:col-span-8 bg-surface p-space-lg rounded-[6px] border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-xs mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Evaporación diaria — últimos 30 días</h2>
+<span class="font-mono-table text-label-sm text-ink-secondary">Eje izq: mm/día (barras Huasco) · Eje der: Acumulado mensual m³ (línea continua Ink)</span>
+</div>
+<!-- Inline SVG Scientific Chart -->
+<div class="w-full h-64 relative">
+<svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 720 220">
+<!-- Horizontal Gridlines (10% Ink) -->
+<line stroke="#13232B" stroke-dasharray="3 3" stroke-opacity="0.1" x1="40" x2="680" y1="20" y2="20"></line>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="end" x="32" y="24">8,0</text>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="start" x="688" y="24">280k</text>
+<line stroke="#13232B" stroke-dasharray="3 3" stroke-opacity="0.1" x1="40" x2="680" y1="65" y2="65"></line>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="end" x="32" y="69">6,0</text>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="start" x="688" y="69">210k</text>
+<line stroke="#13232B" stroke-dasharray="3 3" stroke-opacity="0.1" x1="40" x2="680" y1="110" y2="110"></line>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="end" x="32" y="114">4,0</text>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="start" x="688" y="114">140k</text>
+<line stroke="#13232B" stroke-dasharray="3 3" stroke-opacity="0.1" x1="40" x2="680" y1="155" y2="155"></line>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="end" x="32" y="159">2,0</text>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="start" x="688" y="159">70k</text>
+<!-- Baseline -->
+<line stroke="#13232B" stroke-opacity="0.2" x1="40" x2="680" y1="195" y2="195"></line>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="end" x="32" y="198">0,0</text>
+<text fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10" text-anchor="start" x="688" y="198">0</text>
+<!-- 30 Daily Columns -->
+<!-- Oct 15 - Nov 13 -->
+<g transform="translate(48, 0)">
+<!-- Bars (Width: 14px, Gap: 7px) -->
+<!-- Day 01: Oct 15 --> <rect fill="#0B6E79" height="117" rx="1" width="13" x="0" y="78"></rect>
+<!-- Day 02: Oct 16 --> <rect fill="#0B6E79" height="113" rx="1" width="13" x="21" y="82"></rect>
+<!-- Day 03: Oct 17 --> <rect fill="#0B6E79" height="123" rx="1" width="13" x="42" y="72"></rect>
+<!-- Day 04: Oct 18 --> <rect fill="#0B6E79" height="127" rx="1" width="13" x="63" y="68"></rect>
+<!-- Day 05: Oct 19 --> <rect fill="#0B6E79" height="133" rx="1" width="13" x="84" y="62"></rect>
+<!-- Day 06: Oct 20 (Missing Hatch) -->
+<g transform="translate(105, 20)">
+<rect fill="none" height="175" stroke="rgba(19,35,43,0.2)" stroke-width="1" width="13"></rect>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="15" y2="2"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="45" y2="32"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="75" y2="62"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="105" y2="92"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="135" y2="122"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="165" y2="152"></line>
+</g>
+<!-- Day 07: Oct 21 (Missing Hatch) -->
+<g transform="translate(126, 20)">
+<rect fill="none" height="175" stroke="rgba(19,35,43,0.2)" stroke-width="1" width="13"></rect>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="15" y2="2"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="45" y2="32"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="75" y2="62"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="105" y2="92"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="135" y2="122"></line>
+<line stroke="rgba(19,35,43,0.3)" stroke-width="1" x1="0" x2="13" y1="165" y2="152"></line>
+</g>
+<!-- Day 08: Oct 22 --> <rect fill="#0B6E79" height="130" rx="1" width="13" x="147" y="65"></rect>
+<!-- Day 09: Oct 23 --> <rect fill="#0B6E79" height="135" rx="1" width="13" x="168" y="60"></rect>
+<!-- Day 10: Oct 24 --> <rect fill="#0B6E79" height="140" rx="1" width="13" x="189" y="55"></rect>
+<!-- Day 11: Oct 25 --> <rect fill="#0B6E79" height="137" rx="1" width="13" x="210" y="58"></rect>
+<!-- Day 12: Oct 26 --> <rect fill="#0B6E79" height="143" rx="1" width="13" x="231" y="52"></rect>
+<!-- Day 13: Oct 27 --> <rect fill="#0B6E79" height="147" rx="1" width="13" x="252" y="48"></rect>
+<!-- Day 14: Oct 28 --> <rect fill="#0B6E79" height="141" rx="1" width="13" x="273" y="54"></rect>
+<!-- Day 15: Oct 29 --> <rect fill="#0B6E79" height="145" rx="1" width="13" x="294" y="50"></rect>
+<!-- Day 16: Oct 30 --> <rect fill="#0B6E79" height="149" rx="1" width="13" x="315" y="46"></rect>
+<!-- Day 17: Oct 31 --> <rect fill="#0B6E79" height="153" rx="1" width="13" x="336" y="42"></rect>
+<!-- Day 18: Nov 01 --> <rect fill="#0B6E79" height="157" rx="1" width="13" x="357" y="38"></rect>
+<!-- Day 19: Nov 02 (MAX PEAK 8,1 mm) -->
+<rect fill="#0B6E79" height="177" rx="1" width="13" x="378" y="18"></rect>
+<circle cx="384.5" cy="18" fill="#C8752A" r="3.5" stroke="#FFFFFF" stroke-width="1.5"></circle>
+<!-- Peak Callout Annotation -->
+<line stroke="#C8752A" stroke-width="1" x1="384.5" x2="384.5" y1="18" y2="6"></line>
+<text fill="#C8752A" font-family="IBM Plex Mono" font-size="9.5" font-weight="600" text-anchor="middle" x="384.5" y="4">Máx. 8,1 mm · 02 nov</text>
+<!-- Day 20: Nov 03 --> <rect fill="#0B6E79" height="163" rx="1" width="13" x="399" y="32"></rect>
+<!-- Day 21: Nov 04 --> <rect fill="#0B6E79" height="155" rx="1" width="13" x="420" y="40"></rect>
+<!-- Day 22: Nov 05 --> <rect fill="#0B6E79" height="159" rx="1" width="13" x="441" y="36"></rect>
+<!-- Day 23: Nov 06 --> <rect fill="#0B6E79" height="151" rx="1" width="13" x="462" y="44"></rect>
+<!-- Day 24: Nov 07 --> <rect fill="#0B6E79" height="147" rx="1" width="13" x="483" y="48"></rect>
+<!-- Day 25: Nov 08 (Copper Parcial) -->
+<rect fill="#C8752A" fill-opacity="0.25" height="143" rx="1" stroke="#C8752A" stroke-width="1" width="13" x="504" y="52"></rect>
+<!-- Day 26: Nov 09 --> <rect fill="#0B6E79" height="153" rx="1" width="13" x="525" y="42"></rect>
+<!-- Day 27: Nov 10 --> <rect fill="#0B6E79" height="149" rx="1" width="13" x="546" y="46"></rect>
+<!-- Day 28: Nov 11 --> <rect fill="#0B6E79" height="157" rx="1" width="13" x="567" y="38"></rect>
+<!-- Day 29: Nov 12 --> <rect fill="#0B6E79" height="155" rx="1" width="13" x="588" y="40"></rect>
+<!-- Day 30: Nov 13 (Today: 6,8 mm) --> <rect fill="#0B6E79" height="150" rx="1" width="13" x="609" y="45"></rect>
+<!-- Accumulated Line in Ink #13232B (Starts Nov 01 at x=357) -->
+<polyline fill="none" points="
+                357,195
+                363.5,182
+                384.5,160
+                405.5,142
+                426.5,126
+                447.5,110
+                468.5,95
+                489.5,82
+                510.5,69
+                531.5,56
+                552.5,43
+                573.5,31
+                594.5,21
+                615.5,12
+              " stroke="#13232B" stroke-width="1.75"></polyline>
+</g>
+<!-- Bottom X-Axis Dates -->
+<g fill="#13232B" fill-opacity="0.6" font-family="IBM Plex Mono" font-size="10">
+<text text-anchor="start" x="48" y="212">15 oct</text>
+<text text-anchor="middle" x="258" y="212">25 oct</text>
+<text text-anchor="middle" x="410" y="212">01 nov</text>
+<text text-anchor="middle" x="530" y="212">08 nov</text>
+<text text-anchor="end" x="668" y="212">13 nov</text>
+</g>
+</svg>
+</div>
+</div>
+<!-- Bottom Technical Summary Bar -->
+<div class="mt-space-md pt-space-xs border-t border-border-hairline flex flex-col sm:flex-row sm:items-center justify-between font-mono-table text-body-sm text-ink-secondary gap-space-xs">
+<div>
+          Acumulado noviembre: <span class="font-medium text-on-surface">263.400 m³</span>
+</div>
+<div>
+          Promedio del período: <span class="font-medium text-on-surface">6,4 mm/día</span>
+</div>
+</div>
+</div>
+<!-- Right Column (4 / 12) - Sentinel-2 Satellite Scene Card -->
+<div class="lg:col-span-4 bg-surface p-space-lg rounded-[6px] border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Última escena Sentinel-2</h2>
+<span class="material-symbols-outlined text-[18px] text-ink-secondary">satellite_alt</span>
+</div>
+<!-- Embedded Satellite Image with Crisp 1px Border & Overlay Tag -->
+<div class="relative w-full aspect-square border border-border-hairline rounded overflow-hidden bg-mist-bg">
+<img alt="Sentinel-2 Escena Embalse Santa Juana" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV-4akdslWnlD_rzwxLWUYOA6rX6i2i_YdSKj9WRnDV8JYK1mSCqiyuFJuT9aCYITQTkMzgiZ69ZhL69PTeeYcpdZOJb6OMlRciZKVLfvPpXI3n3GezTjd25q1mBsa0zRMRZQUMR2r5okP7itmcBZpVqZ79Z62eaPnO7MjtYr75Hu1ZFFAUZCXfZST_uXSGDstH-nyPJMsOPeoH1ZkKaIAvUdAmztqNGsOzrITRg">
+<div class="absolute top-2 right-2 bg-surface/90 px-2 py-0.5 rounded text-label-sm font-mono-table text-on-surface border border-border-hairline backdrop-blur-sm">
+            10 m / px · Banda 4-3-2
+          </div>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-center justify-between font-mono-table text-label-sm text-on-surface">
+<span class="font-medium">08 nov 2026</span>
+<span class="text-ink-secondary">Nubosidad: 3 %</span>
+</div>
+<p class="font-body-sm text-body-sm text-ink-secondary mt-1">
+            Referencia visual — no interviene en el cálculo
+          </p>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs border-t border-border-hairline">
+<a class="inline-flex items-center font-headline-sm text-body-sm text-primary hover:underline group" href="#">
+          Ver serie de imágenes
+          <span class="material-symbols-outlined text-[16px] ml-1 group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 5. Two-column Row (Variables Table + Execution Logs) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-space-md pb-space-lg">
+<!-- Left Column: Variables del Día Table -->
+<div class="bg-surface p-space-lg rounded-[6px] border border-border-hairline">
+<div class="mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Variables del día</h2>
+<p class="font-body-sm text-body-sm text-ink-secondary">Parámetros del balance de energía y meteorología (13 nov 2026)</p>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-hairline font-label-caps text-label-caps text-ink-secondary">
+<th class="py-space-xs font-semibold">VARIABLE</th>
+<th class="py-space-xs text-right font-semibold">VALOR</th>
+<th class="py-space-xs px-2 font-semibold">UNIDAD</th>
+<th class="py-space-xs font-semibold">FUENTE</th>
+<th class="py-space-xs text-right font-semibold">ESTADO</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-hairline font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-xs font-medium text-on-surface">Radiación neta (R<sub>n</sub>)</td>
+<td class="py-space-xs text-right font-mono-table text-on-surface font-medium">17,4</td>
+<td class="py-space-xs px-2 font-mono-table text-ink-secondary">MJ/m²/día</td>
+<td class="py-space-xs text-ink-secondary">Est. Vallenar DGA</td>
+<td class="py-space-xs text-right">
+<span class="h-5 px-1.5 rounded-full inline-flex items-center bg-huasco-tint text-primary border border-primary/30 font-mono-table text-[10px]">Evaluado</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-xs font-medium text-on-surface">Temperatura media (T)</td>
+<td class="py-space-xs text-right font-mono-table text-on-surface font-medium">18,9</td>
+<td class="py-space-xs px-2 font-mono-table text-ink-secondary">°C</td>
+<td class="py-space-xs text-ink-secondary">API Agroclima</td>
+<td class="py-space-xs text-right">
+<span class="h-5 px-1.5 rounded-full inline-flex items-center bg-huasco-tint text-primary border border-primary/30 font-mono-table text-[10px]">Evaluado</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-xs font-medium text-on-surface">Presión atmosférica (P)</td>
+<td class="py-space-xs text-right font-mono-table text-on-surface font-medium">93,8</td>
+<td class="py-space-xs px-2 font-mono-table text-ink-secondary">kPa</td>
+<td class="py-space-xs text-ink-secondary">Est. Santa Juana</td>
+<td class="py-space-xs text-right">
+<span class="h-5 px-1.5 rounded-full inline-flex items-center bg-huasco-tint text-primary border border-primary/30 font-mono-table text-[10px]">Evaluado</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-xs font-medium text-on-surface">Flujo de calor suelo/agua (G)</td>
+<td class="py-space-xs text-right font-mono-table text-on-surface font-medium">0,9</td>
+<td class="py-space-xs px-2 font-mono-table text-ink-secondary">MJ/m²/día</td>
+<td class="py-space-xs text-ink-secondary">Modelo empírico</td>
+<td class="py-space-xs text-right">
+<span class="h-5 px-1.5 rounded-full inline-flex items-center bg-huasco-tint text-primary border border-primary/30 font-mono-table text-[10px]">Evaluado</span>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-mist-bg transition-colors">
+<td class="py-space-xs font-medium text-on-surface">Coeficiente α Priestley-Taylor</td>
+<td class="py-space-xs text-right font-mono-table text-on-surface font-medium">1,26</td>
+<td class="py-space-xs px-2 font-mono-table text-ink-secondary">adim.</td>
+<td class="py-space-xs text-ink-secondary">Calibración cuenca</td>
+<td class="py-space-xs text-right">
+<span class="h-5 px-1.5 rounded-full inline-flex items-center bg-surface-container text-on-surface font-mono-table text-[10px] border border-border-hairline">Fijo</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Execution Logs -->
+<div class="bg-surface p-space-lg rounded-[6px] border border-border-hairline flex flex-col justify-between">
+<div>
+<div class="mb-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Últimas ejecuciones automáticas</h2>
+<p class="font-body-sm text-body-sm text-ink-secondary">Bitácora de procesos e ingesta de telemetría</p>
+</div>
+<!-- Log Items List -->
+<div class="space-y-space-sm font-mono-table text-body-sm">
+<!-- Item 1 -->
+<div class="p-space-xs border border-border-hairline rounded bg-mist-bg/50 flex items-center justify-between">
+<div class="flex items-center space-x-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span class="font-medium text-on-surface">06:00 · Ingesta meteorológica</span>
+</div>
+<div class="flex items-center space-x-space-xs text-ink-secondary text-label-sm">
+<span>12/12 sensores recibidos</span>
+<span class="font-medium text-primary bg-huasco-tint px-1.5 py-0.5 rounded border border-primary/20">OK</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-space-xs border border-border-hairline rounded bg-mist-bg/50 flex items-center justify-between">
+<div class="flex items-center space-x-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span class="font-medium text-on-surface">06:05 · Lectura de cota DGA</span>
+</div>
+<div class="flex items-center space-x-space-xs text-ink-secondary text-label-sm">
+<span>Nivel verificado con sensor</span>
+<span class="font-medium text-primary bg-huasco-tint px-1.5 py-0.5 rounded border border-primary/20">OK</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-space-xs border border-border-hairline rounded bg-mist-bg/50 flex items-center justify-between">
+<div class="flex items-center space-x-space-xs">
+<span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
+<span class="font-medium text-on-surface">06:10 · Cálculo Priestley-Taylor</span>
+</div>
+<div class="flex items-center space-x-space-xs text-ink-secondary text-label-sm">
+<span>Convergencia numérica v1.2</span>
+<span class="font-medium text-primary bg-huasco-tint px-1.5 py-0.5 rounded border border-primary/20">OK</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="p-space-xs border border-border-hairline rounded bg-mist-bg/50 flex items-center justify-between">
+<div class="flex items-center space-x-space-xs">
+<span class="w-2 h-2 rounded-full bg-ink-secondary/60 inline-block"></span>
+<span class="font-medium text-on-surface">Dom 03:00 · Búsqueda Sentinel-2</span>
+</div>
+<div class="flex items-center space-x-space-xs text-ink-secondary text-label-sm">
+<span>Próximo paso orbital: 18 nov</span>
+<span class="font-medium text-ink-secondary bg-mist-bg px-1.5 py-0.5 rounded border border-border-hairline">Sin escena apta</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pipeline Status Summary -->
+<div class="mt-space-md pt-space-xs border-t border-border-hairline flex items-center justify-between font-mono-table text-label-sm text-ink-secondary">
+<span class="flex items-center">
+<span class="material-symbols-outlined text-[14px] mr-1 text-primary">check_circle</span>
+          Cadena de procesamiento operativa
+        </span>
+<span>Daemon PID: 40921</span>
+</div>
+</div>
+</section>
+</div></div></main><footer class="fixed bottom-0 left-0 w-full h-8 bg-mist-bg border-t border-border-hairline z-40 flex items-center justify-center px-margin-desktop"><div class="max-w-[1440px] w-full flex items-center justify-between text-ink-secondary font-body-sm text-body-sm"><div class="flex items-center space-x-space-xs"><span class="material-symbols-outlined text-[14px] text-tertiary">info</span><p class="truncate">Estimaciones experimentales, no oficiales. No aptas por sí solas para la operación del embalse.</p></div><div class="font-mono-table text-label-sm uppercase tracking-wider text-ink-secondary hidden sm:block">JVRH · DGA Red R3</div></div></footer>
+
+
+
+
+
+
+
+
+
+</body></html>
