@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
+import { type RunTask, TASKS } from "@/lib/run-status";
 import type { PipelineRun } from "./evaporation";
 
 // Read models for the "Calidad de datos" page (RF-03, RF-04, RF-10).
@@ -96,14 +97,16 @@ export async function getObservedDays(dgaCode: string, from: string, to: string)
   return [...new Set(data.map((r) => r.date as string))];
 }
 
-export async function getRunsPage(page: number, pageSize: number): Promise<RunsPage> {
+export async function getRunsPage(page: number, pageSize: number, task: RunTask | null = null): Promise<RunsPage> {
   "use cache";
   cacheLife("minutes");
   cacheTag("pipeline-runs");
   const offset = (page - 1) * pageSize;
-  const { data, error, count } = await createPublicClient()
+  let query = createPublicClient()
     .from("pipeline_runs")
-    .select("id, task, started_at, finished_at, status, records, message", { count: "exact" })
+    .select("id, task, started_at, finished_at, status, records, message", { count: "exact" });
+  if (task) query = query.eq("task", task);
+  const { data, error, count } = await query
     .order("started_at", { ascending: false })
     .range(offset, offset + pageSize - 1);
   if (error) throw new Error(error.message);
@@ -122,23 +125,34 @@ export async function getRunsPage(page: number, pageSize: number): Promise<RunsP
   };
 }
 
-/** Latest run of each task, for the source health cards. */
-export async function getLatestRunByTask(): Promise<Partial<Record<PipelineRun["task"], PipelineRun>>> {
+/**
+ * Latest run of each task. One query per task, so a burst of runs of one task
+ * (e.g. a Sentinel-2 backfill) can never hide the others.
+ */
+export async function getLatestRunByTask(): Promise<Partial<Record<RunTask, PipelineRun>>> {
   "use cache";
   cacheLife("minutes");
   cacheTag("pipeline-runs");
-  const { data, error } = await createPublicClient()
-    .from("pipeline_runs")
-    .select("id, task, started_at, finished_at, status, records, message")
-    .order("started_at", { ascending: false })
-    .limit(50);
-  if (error) throw new Error(error.message);
-  const latest: Partial<Record<PipelineRun["task"], PipelineRun>> = {};
-  for (const r of data) {
-    const task = r.task as PipelineRun["task"];
-    latest[task] ??= {
+  const client = createPublicClient();
+  const rows = await Promise.all(
+    TASKS.map(async (task) => {
+      const { data, error } = await client
+        .from("pipeline_runs")
+        .select("id, task, started_at, finished_at, status, records, message")
+        .eq("task", task)
+        .order("started_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (error) throw new Error(error.message);
+      return data;
+    }),
+  );
+  const latest: Partial<Record<RunTask, PipelineRun>> = {};
+  for (const r of rows) {
+    if (!r) continue;
+    latest[r.task as RunTask] = {
       id: r.id,
-      task,
+      task: r.task,
       startedAt: r.started_at,
       finishedAt: r.finished_at,
       status: r.status,

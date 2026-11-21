@@ -16,6 +16,8 @@
 
   --color-huasco: #0b6e79;
   --color-huasco-deep: #00545d;
+  /* Context bars beside an emphasised one: 3.26:1 on surface (non-text minimum 3:1). */
+  --color-huasco-mid: #3f9ba6;
   --color-huasco-soft: #84d3df;
   --color-huasco-tint: rgb(11 110 121 / 0.08);
 

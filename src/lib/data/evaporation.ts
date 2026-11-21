@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createPublicClient } from "@/lib/supabase/public";
+import type { RunStatus, RunTask } from "@/lib/run-status";
 
 // Public, read-only data. Results are cached for a few minutes: the pipeline
 // writes once a day, so a short lifetime keeps pages fast and still fresh.
@@ -38,10 +39,10 @@ export type MonthCoverage = {
 
 export type PipelineRun = {
   id: number;
-  task: "ingest_meteo" | "ingest_elevation" | "compute_daily" | "sentinel_sync";
+  task: RunTask;
   startedAt: string;
   finishedAt: string | null;
-  status: "running" | "ok" | "warning" | "failed";
+  status: RunStatus;
   records: number | null;
   message: string | null;
 };

@@ -6,6 +6,7 @@ import { CumulativeChart } from "@/components/charts/cumulative-chart";
 import { EmptyCard } from "@/components/empty-card";
 import { DailyTable } from "@/components/history/daily-table";
 import { HistoryFilters } from "@/components/history/history-filters";
+import { PendingDim, TransitionScope } from "@/components/transition-scope";
 import { PageHeader } from "@/components/page-header";
 import { CoverageStrip } from "@/components/panel/coverage-strip";
 import {
@@ -117,141 +118,146 @@ async function HistoryContent({ searchParams }: { searchParams: Promise<Search> 
   const scaleTitle = { day: "diaria", week: "semanal", month: "mensual" }[scale];
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        eyebrow="Embalse Santa Juana · Serie histórica"
-        title="Histórico de evaporación"
-        subtitle={`Serie diaria desde ${formatDateShort(bounds.first)} · Priestley-Taylor α = ${formatNumber(model.alpha, 2)} (${model.id})`}
-        actions={
-          <a
-            href={`/api/exportar?desde=${from}&hasta=${to}`}
-            className="inline-flex h-9 items-center gap-2 rounded border border-hairline bg-surface px-3 text-body-sm font-semibold transition-colors hover:bg-mist"
-          >
-            <Download className="size-4 text-ink-secondary" aria-hidden />
-            Exportar CSV
-          </a>
-        }
-      />
-
-      <HistoryFilters
-        from={from}
-        to={to}
-        min={bounds.first}
-        max={bounds.last}
-        scale={scale}
-        showMissing={showMissing}
-      />
-
-      <section className="rounded-card border border-hairline bg-surface p-4 md:p-5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="label-caps">
-            Cobertura de la serie · {formatDateShort(from)} – {formatDateShort(to)}
-          </span>
-          <span className="font-mono text-mono-table">
-            {evaluatedDays} de {series.length} días evaluados · {series.length - evaluatedDays} sin datos suficientes (
-            {formatNumber((100 * evaluatedDays) / series.length, 1)} %)
-          </span>
-        </div>
-        <CoverageStrip
-          days={series.map((d) => ({
-            date: d.date,
-            label: formatDateShort(d.date),
-            evaluated: d.status === "evaluated",
-            detail:
-              d.status === "evaluated"
-                ? `${formatNumber(d.evaporationMm, 2)} mm · ${formatNumber(d.volumeM3)} m³`
-                : (d.reason ?? "Sin datos suficientes"),
-          }))}
+    <TransitionScope>
+      <div className="flex flex-col gap-6">
+        <PageHeader
+          eyebrow="Embalse Santa Juana · Serie histórica"
+          title="Histórico de evaporación"
+          subtitle={`Serie diaria desde ${formatDateShort(bounds.first)} · Priestley-Taylor α = ${formatNumber(model.alpha, 2)} (${model.id})`}
+          actions={
+            <a
+              href={`/api/exportar?desde=${from}&hasta=${to}`}
+              className="inline-flex h-9 items-center gap-2 rounded border border-hairline bg-surface px-3 text-body-sm font-semibold transition-colors hover:bg-mist"
+            >
+              <Download className="size-4 text-ink-secondary" aria-hidden />
+              Exportar CSV
+            </a>
+          }
         />
-        <div className="mt-3 flex flex-wrap items-center gap-4 font-mono text-mono-table text-ink-secondary">
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block size-3 rounded-[2px] bg-huasco" /> Evaluado ({evaluatedDays} d)
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="inline-block size-3 rounded-[2px] border border-ink-hatch bg-hatch" /> Sin datos
-            suficientes ({series.length - evaluatedDays} d)
-          </span>
-        </div>
-      </section>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <section className="flex flex-col rounded-card border border-hairline bg-surface p-6">
-          <p className="label-caps">Pérdida volumétrica</p>
-          <h2 className="mt-1 text-headline-md font-semibold">Volumen evaporado, escala {scaleTitle} (m³)</h2>
-          <p className="mt-1 text-body-sm text-ink-secondary">
-            Suma de V = E/1000 × A(H) de los días evaluados. Un período con menos de 90 % de días evaluados se
-            muestra como suma parcial y no se publica como total.
-          </p>
-          <div className="mt-4 flex-1">
-            <BarChart ariaLabel={`Volumen evaporado por período (${scaleTitle})`} unit="m³" decimals={0} data={bars} />
-          </div>
-          <div className="mt-2 flex flex-wrap gap-4 font-mono text-mono-table text-ink-secondary">
-            <span className="flex items-center gap-1.5">
-              <span className="inline-block size-3 rounded-[2px] bg-huasco" /> Cobertura ≥ 90 %
-            </span>
-            {scale !== "day" ? (
-              <span className="flex items-center gap-1.5">
-                <span className="inline-block size-3 rounded-[2px] border border-dashed border-copper bg-hatch" /> Suma
-                parcial (*), cobertura &lt; 90 %
-              </span>
-            ) : null}
-            <span className="flex items-center gap-1.5">
-              <span className="inline-block size-3 rounded-[2px] bg-hatch" /> Sin datos
-            </span>
-          </div>
-          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-hairline pt-3">
-            <span className="text-body-sm text-ink-secondary">Volumen total del período:</span>
-            {rangeState === "ok" ? (
-              <span className="font-mono text-headline-lg font-medium">
-                {formatNumber(totalVolume)} <span className="text-body-lg text-ink-secondary">m³</span>
-              </span>
-            ) : (
-              <span className="font-mono text-body-sm text-copper">
-                cobertura insuficiente ({formatNumber((100 * evaluatedDays) / series.length, 1)} % &lt;{" "}
-                {MIN_COVERAGE * 100} %)
-              </span>
-            )}
-          </div>
-        </section>
+        <HistoryFilters
+          from={from}
+          to={to}
+          min={bounds.first}
+          max={bounds.last}
+          scale={scale}
+          showMissing={showMissing}
+        />
 
-        <section className="flex flex-col rounded-card border border-hairline bg-surface p-6">
-          <p className="label-caps">Curva acumulada</p>
-          <h2 className="mt-1 text-headline-md font-semibold">Evaporación acumulada del período (mm)</h2>
-          <p className="mt-1 text-body-sm text-ink-secondary">
-            Solo suman los días evaluados. Los tramos sin datos se dibujan planos y punteados.
-          </p>
-          <div className="mt-4 flex-1">
-            <CumulativeChart
-              unit="mm"
-              data={cumulative(series).map((p) => ({
-                date: p.date,
-                label: formatDateShort(p.date),
-                axisLabel: formatDayMonth(p.date),
-                value: p.cumulativeMm,
-                evaluated: p.evaluated,
+        <PendingDim className="flex flex-col gap-6">
+
+          <section className="rounded-card border border-hairline bg-surface p-4 md:p-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <span className="label-caps">
+                Cobertura de la serie · {formatDateShort(from)} – {formatDateShort(to)}
+              </span>
+              <span className="font-mono text-mono-table">
+                {evaluatedDays} de {series.length} días evaluados · {series.length - evaluatedDays} sin datos suficientes (
+                {formatNumber((100 * evaluatedDays) / series.length, 1)} %)
+              </span>
+            </div>
+            <CoverageStrip
+              days={series.map((d) => ({
+                date: d.date,
+                label: formatDateShort(d.date),
+                evaluated: d.status === "evaluated",
+                detail:
+                  d.status === "evaluated"
+                    ? `${formatNumber(d.evaporationMm, 2)} mm · ${formatNumber(d.volumeM3)} m³`
+                    : (d.reason ?? "Sin datos suficientes"),
               }))}
             />
-          </div>
-          <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-hairline pt-3 text-body-sm">
-            <span className="text-ink-secondary">
-              Acumulado de {evaluatedDays} días evaluados:{" "}
-              <span className="font-mono font-medium text-ink">{formatNumber(totalMm, 1)} mm</span>
-            </span>
-            <span className="font-mono text-mono-table text-ink-secondary">
-              Comparación de temporadas: requiere ≥ 2 temporadas de datos
-            </span>
-          </div>
-        </section>
-      </div>
+            <div className="mt-3 flex flex-wrap items-center gap-4 font-mono text-mono-table text-ink-secondary">
+              <span className="flex items-center gap-1.5">
+                <span className="inline-block size-3 rounded-[2px] bg-huasco" /> Evaluado ({evaluatedDays} d)
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="inline-block size-3 rounded-[2px] border border-ink-hatch bg-hatch" /> Sin datos
+                suficientes ({series.length - evaluatedDays} d)
+              </span>
+            </div>
+          </section>
 
-      <DailyTable
-        rows={pageRows}
-        total={tableRows.length}
-        page={page}
-        pageCount={pageCount}
-        pageHref={(p) => query({ pagina: String(p) })}
-      />
-    </div>
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+            <section className="flex flex-col rounded-card border border-hairline bg-surface p-6">
+              <p className="label-caps">Pérdida volumétrica</p>
+              <h2 className="mt-1 text-headline-md font-semibold">Volumen evaporado, escala {scaleTitle} (m³)</h2>
+              <p className="mt-1 text-body-sm text-ink-secondary">
+                Suma de V = E/1000 × A(H) de los días evaluados. Un período con menos de 90 % de días evaluados se
+                muestra como suma parcial y no se publica como total.
+              </p>
+              <div className="mt-4 flex-1">
+                <BarChart ariaLabel={`Volumen evaporado por período (${scaleTitle})`} unit="m³" decimals={0} data={bars} />
+              </div>
+              <div className="mt-2 flex flex-wrap gap-4 font-mono text-mono-table text-ink-secondary">
+                <span className="flex items-center gap-1.5">
+                  <span className="inline-block size-3 rounded-[2px] bg-huasco" /> Cobertura ≥ 90 %
+                </span>
+                {scale !== "day" ? (
+                  <span className="flex items-center gap-1.5">
+                    <span className="inline-block size-3 rounded-[2px] border border-dashed border-copper bg-hatch" /> Suma
+                    parcial (*), cobertura &lt; 90 %
+                  </span>
+                ) : null}
+                <span className="flex items-center gap-1.5">
+                  <span className="inline-block size-3 rounded-[2px] bg-hatch" /> Sin datos
+                </span>
+              </div>
+              <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-hairline pt-3">
+                <span className="text-body-sm text-ink-secondary">Volumen total del período:</span>
+                {rangeState === "ok" ? (
+                  <span className="font-mono text-headline-lg font-medium">
+                    {formatNumber(totalVolume)} <span className="text-body-lg text-ink-secondary">m³</span>
+                  </span>
+                ) : (
+                  <span className="font-mono text-body-sm text-copper">
+                    cobertura insuficiente ({formatNumber((100 * evaluatedDays) / series.length, 1)} % &lt;{" "}
+                    {MIN_COVERAGE * 100} %)
+                  </span>
+                )}
+              </div>
+            </section>
+
+            <section className="flex flex-col rounded-card border border-hairline bg-surface p-6">
+              <p className="label-caps">Curva acumulada</p>
+              <h2 className="mt-1 text-headline-md font-semibold">Evaporación acumulada del período (mm)</h2>
+              <p className="mt-1 text-body-sm text-ink-secondary">
+                Solo suman los días evaluados. Los tramos sin datos se dibujan planos y punteados.
+              </p>
+              <div className="mt-4 flex-1">
+                <CumulativeChart
+                  unit="mm"
+                  data={cumulative(series).map((p) => ({
+                    date: p.date,
+                    label: formatDateShort(p.date),
+                    axisLabel: formatDayMonth(p.date),
+                    value: p.cumulativeMm,
+                    evaluated: p.evaluated,
+                  }))}
+                />
+              </div>
+              <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-hairline pt-3 text-body-sm">
+                <span className="text-ink-secondary">
+                  Acumulado de {evaluatedDays} días evaluados:{" "}
+                  <span className="font-mono font-medium text-ink">{formatNumber(totalMm, 1)} mm</span>
+                </span>
+                <span className="font-mono text-mono-table text-ink-secondary">
+                  Comparación de temporadas: requiere ≥ 2 temporadas de datos
+                </span>
+              </div>
+            </section>
+          </div>
+
+          <DailyTable
+            rows={pageRows}
+            total={tableRows.length}
+            page={page}
+            pageCount={pageCount}
+            pageHref={(p) => query({ pagina: String(p) })}
+          />
+        </PendingDim>
+      </div>
+    </TransitionScope>
   );
 }
 

@@ -1,53 +1,38 @@
-import { CircleCheck, CircleAlert } from "lucide-react";
+import { CircleAlert, CircleCheck } from "lucide-react";
+import Link from "next/link";
 import type { PipelineRun } from "@/lib/data/evaporation";
 import { formatInstant } from "@/lib/format";
-import { type BadgeTone, StatusBadge } from "../status-badge";
+import { needsAttention, type RunTask, runStatusView, TASK_LABELS, TASK_PARAM, TASKS } from "@/lib/run-status";
+import { StatusBadge } from "../status-badge";
 
-export const TASK_LABELS: Record<PipelineRun["task"], string> = {
-  ingest_meteo: "Ingesta meteorológica",
-  ingest_elevation: "Lectura de cota DGA",
-  compute_daily: "Cálculo Priestley-Taylor",
-  sentinel_sync: "Búsqueda Sentinel-2",
-};
-
-const STATUS: Record<PipelineRun["status"], { tone: BadgeTone; label: string }> = {
-  ok: { tone: "evaluado", label: "OK" },
-  warning: { tone: "advertencia", label: "Con advertencias" },
-  failed: { tone: "fallo", label: "Falló" },
-  running: { tone: "fijo", label: "En curso" },
-};
-
-export function RunsList({ runs }: { runs: PipelineRun[] }) {
-  const healthy = runs.length > 0 && runs.every((r) => r.status !== "failed");
+/** Latest run of every pipeline task: one row per task, in data-flow order. */
+export function RunsList({ latest }: { latest: Partial<Record<RunTask, PipelineRun>> }) {
+  const healthy = TASKS.every((task) => !needsAttention(latest[task]));
   return (
     <section className="flex flex-col rounded-card border border-hairline bg-surface p-6">
-      <h2 className="text-headline-md font-semibold">Últimas ejecuciones automáticas</h2>
-      <p className="mt-1 text-body-sm text-ink-secondary">Bitácora de ingesta y cálculo</p>
+      <h2 className="text-headline-md font-semibold">Estado de la cadena automática</h2>
+      <p className="mt-1 text-body-sm text-ink-secondary">Última ejecución de cada tarea programada</p>
       <ul className="mt-4 flex flex-1 flex-col gap-2">
-        {runs.length === 0 ? (
-          <li className="text-body-sm text-ink-secondary">Aún no hay ejecuciones registradas.</li>
-        ) : (
-          runs.map((run) => {
-            const status = STATUS[run.status];
-            return (
-              <li
-                key={run.id}
-                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-hairline px-3 py-2"
+        {TASKS.map((task) => {
+          const run = latest[task];
+          const status = run ? runStatusView(run) : null;
+          return (
+            <li key={task}>
+              <Link
+                href={`/calidad?tarea=${TASK_PARAM[task]}`}
+                className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded border border-hairline px-3 py-2 transition-colors hover:bg-mist"
               >
                 <div className="min-w-0">
-                  <p className="font-mono text-body-sm">
-                    <span className="text-ink-secondary">{formatInstant(run.startedAt)}</span> ·{" "}
-                    {TASK_LABELS[run.task]}
+                  <p className="text-body-sm font-medium">{TASK_LABELS[task]}</p>
+                  <p className="truncate font-mono text-mono-table text-ink-secondary">
+                    {run ? `${formatInstant(run.startedAt)}${run.message ? ` · ${run.message}` : ""}` : "Sin ejecuciones"}
                   </p>
-                  {run.message ? (
-                    <p className="truncate font-mono text-mono-table text-ink-secondary">{run.message}</p>
-                  ) : null}
                 </div>
-                <StatusBadge tone={status.tone} label={status.label} />
-              </li>
-            );
-          })
-        )}
+                {status ? <StatusBadge tone={status.tone} label={status.label} /> : <StatusBadge tone="fallo" label="Sin datos" />}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
       <p className="mt-4 flex items-center gap-2 border-t border-hairline pt-3 font-mono text-mono-table text-ink-secondary">
         {healthy ? (

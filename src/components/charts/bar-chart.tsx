@@ -23,11 +23,19 @@ const PAD = { top: 26, right: 8, bottom: 28 };
 const format = (value: number, decimals: number) =>
   value.toLocaleString("es-CL", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 
+/** Bar with a 4px rounded data end and a square foot on the baseline. */
+function barPath(x: number, top: number, width: number, base: number): string {
+  const r = Math.min(4, width / 2, Math.max(base - top, 0));
+  return `M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + width - r}Q${x + width},${top} ${x + width},${top + r}V${base}Z`;
+}
+
 /**
  * Single-series bars on one axis.
  *   ok      -> solid teal
  *   partial -> outlined, hatched: a sum of evaluated days below 90 % coverage
  *   missing -> full-height hatch: no data, never drawn as zero
+ * With `highlightKey`, that bar carries the accent and the rest step back
+ * (emphasis); `reference` draws one solid hairline, e.g. the period mean.
  */
 export function BarChart({
   data,
@@ -35,12 +43,17 @@ export function BarChart({
   decimals = 1,
   axisDecimals = decimals,
   ariaLabel,
+  highlightKey,
+  reference,
 }: {
   data: BarDatum[];
   unit: string;
   decimals?: number;
   axisDecimals?: number;
   ariaLabel: string;
+  highlightKey?: string;
+  /** Unlabelled on purpose: the caption names it and the card footer gives its value. */
+  reference?: { value: number; label: string } | null;
 }) {
   const [hover, setHover] = useState<number | null>(null);
   const values = data.filter((d) => d.state !== "missing" && d.value !== null).map((d) => d.value!);
@@ -50,12 +63,26 @@ export function BarChart({
   const innerW = WIDTH - left - PAD.right;
   const innerH = HEIGHT - PAD.top - PAD.bottom;
   const slot = innerW / Math.max(data.length, 1);
-  const gap = data.length > 60 ? 1 : 3;
-  const barW = Math.max(1, slot - gap);
+  // Thin marks: dense series keep a 1px gap, sparse ones leave ~40 % of the slot as air.
+  const barW = data.length > 60 ? Math.max(1, slot - 1) : Math.min(Math.max(slot * 0.6, 2), 28);
   const y = (v: number) => PAD.top + innerH - (Math.max(v, 0) / max) * innerH;
   const okValues = data.filter((d) => d.state === "ok" && d.value !== null);
   const peak = okValues.length ? okValues.reduce((a, b) => (b.value! > a.value! ? b : a)) : null;
   const peakIndex = peak ? data.indexOf(peak) : -1;
+  const highlightIndex = highlightKey ? data.findIndex((d) => d.key === highlightKey) : -1;
+  const highlight = highlightIndex >= 0 && data[highlightIndex].state === "ok" ? data[highlightIndex] : null;
+  // In emphasis mode the peak keeps only its label, and drops it when it would crowd the highlight's.
+  const showPeakLabel = peak !== null && (!highlight || Math.abs(peakIndex - highlightIndex) * slot > 150);
+  const barFill = (i: number) =>
+    highlightKey
+      ? i === highlightIndex
+        ? "var(--color-huasco-deep)"
+        : "var(--color-huasco-mid)"
+      : i === peakIndex
+        ? "var(--color-huasco-deep)"
+        : "var(--color-huasco)";
+  const labelX = (i: number, halfWidth: number) =>
+    Math.min(Math.max(left + i * slot + slot / 2, left + halfWidth), WIDTH - PAD.right - halfWidth);
   const labelEvery = Math.max(1, Math.ceil(data.length / 7));
   const active = hover === null ? null : data[hover];
 
@@ -82,7 +109,6 @@ export function BarChart({
               y1={y(t)}
               y2={y(t)}
               stroke="var(--color-hairline)"
-              strokeDasharray={t === 0 ? undefined : "2 4"}
             />
             <text x={left - 8} y={y(t) + 4} textAnchor="end" className="fill-ink-secondary font-mono text-[11px]">
               {tickLabels[i]}
@@ -117,18 +143,7 @@ export function BarChart({
               </g>
             );
           } else {
-            const top = y(d.value);
-            mark = (
-              <rect
-                x={x}
-                y={top}
-                width={barW}
-                height={Math.max(base - top, 1)}
-                rx={barW > 6 ? 2 : 0}
-                fill={i === peakIndex ? "var(--color-huasco-deep)" : "var(--color-huasco)"}
-                opacity={dim}
-              />
-            );
+            mark = <path d={barPath(x, Math.min(y(d.value), base - 1), barW, base)} fill={barFill(i)} opacity={dim} />;
           }
           return (
             <g key={d.key}>
@@ -156,14 +171,46 @@ export function BarChart({
           );
         })}
 
-        {peak ? (
+        {reference ? (
+          <g className="pointer-events-none">
+            <line
+              x1={left}
+              x2={WIDTH - PAD.right}
+              y1={y(reference.value)}
+              y2={y(reference.value)}
+              stroke="var(--color-ink)"
+              strokeOpacity="0.7"
+              strokeWidth="1"
+            />
+            <title>{reference.label}</title>
+          </g>
+        ) : null}
+
+        {showPeakLabel ? (
           <text
-            x={Math.min(Math.max(left + peakIndex * slot + slot / 2, left + 70), WIDTH - 80)}
-            y={y(peak.value!) - 9}
+            x={labelX(peakIndex, 70)}
+            y={y(peak!.value!) - 9}
             textAnchor="middle"
-            className="fill-ink font-mono text-[11px] font-medium"
+            className="fill-ink-secondary font-mono text-[11px]"
+            stroke="var(--color-surface)"
+            strokeWidth="4"
+            paintOrder="stroke"
           >
-            Máx. {format(peak.value!, decimals)} {unit} · {peak.axisLabel}
+            Máx. {format(peak!.value!, decimals)} {unit} · {peak!.axisLabel}
+          </text>
+        ) : null}
+
+        {highlight ? (
+          <text
+            x={labelX(highlightIndex, 34)}
+            y={y(highlight.value!) - 9}
+            textAnchor="middle"
+            className="fill-ink font-mono text-[12px] font-semibold"
+            stroke="var(--color-surface)"
+            strokeWidth="4"
+            paintOrder="stroke"
+          >
+            {format(highlight.value!, decimals)} {unit}
           </text>
         ) : null}
       </svg>

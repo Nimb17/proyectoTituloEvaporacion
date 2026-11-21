@@ -29,8 +29,10 @@ export function SplitViewer({
   return (
     <div
       ref={box}
-      className="relative aspect-[1240/600] w-full touch-none overflow-hidden bg-mist select-none"
+      className="relative aspect-[1240/600] w-full cursor-ew-resize touch-none overflow-hidden bg-mist select-none"
+      onDragStart={(e) => e.preventDefault()}
       onPointerDown={(e) => {
+        e.preventDefault();
         dragging.current = true;
         e.currentTarget.setPointerCapture(e.pointerId);
         moveTo(e.clientX);
@@ -39,9 +41,9 @@ export function SplitViewer({
       onPointerUp={() => (dragging.current = false)}
       onPointerCancel={() => (dragging.current = false)}
     >
-      <Image src={right} alt={rightLabel} fill sizes="(max-width: 1440px) 100vw, 1360px" className="object-cover" priority />
+      <Image src={right} alt={rightLabel} fill sizes="(max-width: 1440px) 100vw, 1360px" className="pointer-events-none object-cover" draggable={false} priority />
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
-        <Image src={left} alt={leftLabel} fill sizes="(max-width: 1440px) 100vw, 1360px" className="object-cover" priority />
+        <Image src={left} alt={leftLabel} fill sizes="(max-width: 1440px) 100vw, 1360px" className="pointer-events-none object-cover" draggable={false} priority />
       </div>
 
       <span className="absolute top-3 left-3 rounded border border-hairline bg-surface/95 px-2 py-1 font-mono text-mono-table">

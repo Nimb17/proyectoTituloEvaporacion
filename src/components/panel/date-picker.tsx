@@ -2,12 +2,12 @@
 
 import { CalendarDays } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useScopedTransition } from "../transition-scope";
 
 /** Native date input that navigates to ?fecha=YYYY-MM-DD. */
 export function DatePicker({ value, min, max }: { value: string; min: string; max: string }) {
   const router = useRouter();
-  const [pending, startTransition] = useTransition();
+  const [pending, startTransition] = useScopedTransition();
   return (
     <label
       className={`inline-flex h-9 items-center gap-2 rounded border border-hairline bg-surface px-3 font-mono text-body-sm transition-colors hover:bg-mist ${
@@ -21,7 +21,15 @@ export function DatePicker({ value, min, max }: { value: string; min: string; ma
         value={value}
         min={min}
         max={max}
-        className="bg-transparent outline-none"
+        // One calendar icon: ours. The native indicator is hidden and the picker opens on click.
+        className="cursor-pointer bg-transparent outline-none [&::-webkit-calendar-picker-indicator]:hidden"
+        onClick={(event) => {
+          try {
+            event.currentTarget.showPicker();
+          } catch {
+            // showPicker is unavailable or blocked (e.g. cross-origin frame): typing still works.
+          }
+        }}
         onChange={(event) => {
           const next = event.target.value;
           if (next && next >= min && next <= max) {

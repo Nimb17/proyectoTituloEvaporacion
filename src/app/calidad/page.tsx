@@ -5,14 +5,14 @@ import { Suspense } from "react";
 import { EmptyCard } from "@/components/empty-card";
 import { MetricTile } from "@/components/metric-tile";
 import { PageHeader } from "@/components/page-header";
-import { TASK_LABELS } from "@/components/panel/runs-list";
 import { type MatrixCell, CoverageMatrix } from "@/components/quality/coverage-matrix";
-import { type BadgeTone, StatusBadge } from "@/components/status-badge";
+import { StatusBadge } from "@/components/status-badge";
 import { coverageState, MIN_COVERAGE } from "@/lib/aggregate";
 import { type PipelineRun, getDailySeries, getSeriesBounds } from "@/lib/data/evaporation";
 import { getGaps, getLatestRunByTask, getObservedDays, getRunsPage, getStationHealth } from "@/lib/data/quality";
 import { formatDateShort, formatInstant, formatNumber } from "@/lib/format";
 import { evaporationStep, MM_STEPS, RAMP, sourceOfReason } from "@/lib/quality-rules";
+import { runStatusView, TASK_LABELS, TASK_PARAM, TASK_SHORT, TASKS, taskFromParam } from "@/lib/run-status";
 
 export const metadata: Metadata = { title: "Calidad de datos" };
 
@@ -22,12 +22,6 @@ const JOB_IDS: Record<PipelineRun["task"], string> = {
   ingest_elevation: "ingest-dga · elevation",
   compute_daily: "compute-daily",
   sentinel_sync: "sentinel-sync",
-};
-const RUN_STATUS: Record<PipelineRun["status"], { tone: BadgeTone; label: string }> = {
-  ok: { tone: "evaluado", label: "OK" },
-  warning: { tone: "advertencia", label: "Con advertencias" },
-  failed: { tone: "fallo", label: "Falló" },
-  running: { tone: "fijo", label: "En curso" },
 };
 
 type Search = Awaited<PageProps<"/calidad">["searchParams"]>;
@@ -62,15 +56,18 @@ async function QualityContent({ searchParams }: { searchParams: Promise<Search> 
   const to = [`${year}-12-31`, bounds.last].sort()[0];
 
   const requestedPage = Number(first(params.pagina));
+  const task = taskFromParam(first(params.tarea));
   const [series, gaps, health, latestRuns] = await Promise.all([
     getDailySeries(from, to),
     getGaps(from, to),
     getStationHealth(bounds.last),
     getLatestRunByTask(),
   ]);
-  const runsPageCount = Math.max(1, Math.ceil((await getRunsPage(1, 1)).total / RUNS_PAGE_SIZE));
+  const runsPageCount = Math.max(1, Math.ceil((await getRunsPage(1, 1, task)).total / RUNS_PAGE_SIZE));
   const runsPage = Number.isInteger(requestedPage) && requestedPage >= 1 ? Math.min(requestedPage, runsPageCount) : 1;
-  const runs = await getRunsPage(runsPage, RUNS_PAGE_SIZE);
+  const runs = await getRunsPage(runsPage, RUNS_PAGE_SIZE, task);
+  const runsHref = (page: number, t = task) =>
+    `/calidad?anio=${year}${t ? `&tarea=${TASK_PARAM[t]}` : ""}${page > 1 ? `&pagina=${page}` : ""}#bitacora`;
 
   // Diagnose each gap: did the station publish nothing at all, or only part of it?
   const diagnosed = await Promise.all(
@@ -299,7 +296,7 @@ async function QualityContent({ searchParams }: { searchParams: Promise<Search> 
                     </dd>
                     <dt className="text-ink-secondary">Última ingesta</dt>
                     <dd className="text-right">
-                      {run ? `${formatInstant(run.startedAt)} · ${RUN_STATUS[run.status].label}` : "—"}
+                      {run ? `${formatInstant(run.startedAt)} · ${runStatusView(run).label}` : "—"}
                     </dd>
                   </dl>
                 </div>
@@ -309,12 +306,33 @@ async function QualityContent({ searchParams }: { searchParams: Promise<Search> 
         </section>
       </div>
 
-      <section className="overflow-hidden rounded-card border border-hairline bg-surface">
-        <div className="p-5">
-          <h2 className="text-headline-md font-semibold">Historial de ejecuciones programadas</h2>
-          <p className="mt-1 text-body-sm text-ink-secondary">
-            Bitácora de la ingesta DGASAT y del cálculo Priestley-Taylor (pg_cron → Edge Functions)
-          </p>
+      <section id="bitacora" className="scroll-mt-6 overflow-hidden rounded-card border border-hairline bg-surface">
+        <div className="flex flex-wrap items-end justify-between gap-3 p-5">
+          <div>
+            <h2 className="text-headline-md font-semibold">Historial de ejecuciones programadas</h2>
+            <p className="mt-1 text-body-sm text-ink-secondary">
+              Bitácora de la ingesta DGASAT, del cálculo Priestley-Taylor y de la búsqueda Sentinel-2 (pg_cron → Edge
+              Functions)
+            </p>
+          </div>
+          <nav aria-label="Filtrar por tarea" className="flex flex-wrap rounded border border-hairline p-0.5">
+            {[null, ...TASKS].map((t) => {
+              const selected = t === task;
+              return (
+                <Link
+                  key={t ?? "all"}
+                  href={runsHref(1, t)}
+                  scroll={false}
+                  aria-current={selected ? "page" : undefined}
+                  className={`rounded-[3px] px-3 py-1 text-body-sm transition-colors ${
+                    selected ? "bg-huasco-deep font-semibold text-white" : "text-ink-secondary hover:bg-mist hover:text-ink"
+                  }`}
+                >
+                  {t ? TASK_SHORT[t] : "Todas"}
+                </Link>
+              );
+            })}
+          </nav>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[820px] text-left">
@@ -334,7 +352,7 @@ async function QualityContent({ searchParams }: { searchParams: Promise<Search> 
             </thead>
             <tbody>
               {runs.runs.map((run) => {
-                const status = RUN_STATUS[run.status];
+                const status = runStatusView(run);
                 return (
                   <tr key={run.id} className="border-b border-hairline last:border-0">
                     <td className="px-5 py-3 font-mono text-body-sm whitespace-nowrap">{formatInstant(run.startedAt)}</td>
@@ -363,7 +381,9 @@ async function QualityContent({ searchParams }: { searchParams: Promise<Search> 
           className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline px-5 py-3"
         >
           <span className="font-mono text-mono-table text-ink-secondary">
-            {formatNumber(runs.total)} ejecuciones registradas · página {runsPage} de {runsPageCount}
+            {formatNumber(runs.total)} {runs.total === 1 ? "ejecución" : "ejecuciones"}
+            {task ? ` de ${TASK_SHORT[task].toLowerCase()}` : runs.total === 1 ? " registrada" : " registradas"} · página{" "}
+            {runsPage} de {runsPageCount}
           </span>
           <div className="flex gap-1">
             {[
@@ -377,7 +397,7 @@ async function QualityContent({ searchParams }: { searchParams: Promise<Search> 
               ) : (
                 <Link
                   key={b.label}
-                  href={`/calidad?anio=${year}&pagina=${b.page}`}
+                  href={runsHref(b.page)}
                   scroll={false}
                   className="inline-flex h-8 items-center rounded border border-hairline px-3 text-body-sm hover:bg-mist"
                 >

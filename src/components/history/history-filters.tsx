@@ -2,7 +2,7 @@
 
 import { CalendarDays } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useTransition } from "react";
+import { useScopedTransition } from "../transition-scope";
 import { type Scale, SCALE_PARAM } from "@/lib/aggregate";
 
 const SCALES: { value: Scale; label: string }[] = [
@@ -29,7 +29,7 @@ export function HistoryFilters({
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const [pending, startTransition] = useTransition();
+  const [, startTransition] = useScopedTransition();
 
   const update = (changes: Record<string, string | null>) => {
     const next = new URLSearchParams(params.toString());
@@ -48,7 +48,15 @@ export function HistoryFilters({
       value={value}
       min={lo}
       max={hi}
-      className="bg-transparent outline-none"
+      // One calendar icon for the range: the native indicators are hidden, the picker opens on click.
+      className="cursor-pointer bg-transparent outline-none [&::-webkit-calendar-picker-indicator]:hidden"
+      onClick={(event) => {
+        try {
+          event.currentTarget.showPicker();
+        } catch {
+          // showPicker unavailable or blocked: typing still works.
+        }
+      }}
       onChange={(event) => {
         const v = event.target.value;
         if (v && v >= lo && v <= hi) onChange(v);
@@ -58,9 +66,7 @@ export function HistoryFilters({
 
   return (
     <section
-      className={`flex flex-wrap items-center gap-3 rounded-card border border-hairline bg-surface p-3 ${
-        pending ? "opacity-70" : ""
-      }`}
+      className="flex flex-wrap items-center gap-3 rounded-card border border-hairline bg-surface p-3"
     >
       <div className="inline-flex h-9 flex-wrap items-center gap-2 rounded border border-hairline px-3 font-mono text-body-sm">
         <CalendarDays className="size-4 text-ink-secondary" aria-hidden />
