@@ -91,6 +91,27 @@ $$V_d = \frac{E_d}{1000} \cdot A(H_d) \qquad [\text{m}^3/\text{día}]$$
 
 ## Arquitectura
 
+Un día del pipeline, de la estación DGA al navegador: ingesta, cálculo, escena satelital semanal y consulta.
+
+<p align="center">
+  <img src="docs/arquitectura/stack-diagram.gif" alt="Animación del pipeline: pg_cron dispara las Edge Functions, los datos de DGASAT se validan y guardan en PostgreSQL, compute-daily calcula la evaporación, sentinel-sync guarda la mejor escena en Storage y Next.js sirve el panel al usuario" width="960">
+</p>
+
+<p align="center"><sub>Versión interactiva (play, pausa, velocidad y etapas): descarga <a href="docs/arquitectura/stack-diagram.html"><code>docs/arquitectura/stack-diagram.html</code></a> y ábrelo en el navegador.</sub></p>
+
+<details>
+<summary><b>Diagrama estático</b> (PNG claro y oscuro)</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/arquitectura/stack-diagram-dark.png">
+  <img src="docs/arquitectura/stack-diagram.png" alt="Diagrama de arquitectura: fuentes externas, Supabase (pg_cron, Edge Functions, PostgreSQL, Storage) y Next.js" width="960">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Diagrama en texto</b> (Mermaid)</summary>
+
 ```mermaid
 flowchart LR
     subgraph Fuentes
@@ -116,6 +137,8 @@ flowchart LR
     DB --> WEB
     ST --> WEB
 ```
+
+</details>
 
 **Tareas programadas** (hora UTC):
 
@@ -145,6 +168,7 @@ supabase/
     ├── sentinel-sync/   # Escena semanal Sentinel-2
     └── _shared/         # Fechas, HTTP y utilidades comunes
 design/                  # Maquetas HTML originales
+docs/arquitectura/       # Diagrama del stack: HTML interactivo, GIF y PNG
 docs/img/                # Capturas para este README
 ```
 
